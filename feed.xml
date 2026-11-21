@@ -5,9 +5,20 @@
     <link>https://paolocostanzo.github.io</link>
     <description>Research reports, reproducible labs and technical field notes on cloud security, agentic AI and MCP, threat intelligence, networks and authorized offensive validation.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 16 Nov 2026 09:30:00 +0100</lastBuildDate>
+    <lastBuildDate>Mon, 30 Nov 2026 21:00:00 +0100</lastBuildDate>
     <atom:link href="https://paolocostanzo.github.io/feed.xml" rel="self" type="application/rss+xml"/>
 
+    <item>
+      <title>Anatomy of… #2: a Banco BPM phish that passes DMARC</title>
+      <link>https://paolocostanzo.github.io/anatomy-02-banco-bpm-phishing-chain/</link>
+      <guid>https://paolocostanzo.github.io/anatomy-02-banco-bpm-phishing-chain/</guid>
+      <pubDate>Mon, 30 Nov 2026 21:00:00 +0100</pubDate>
+      <description>An abused US real-estate CRM, SendGrid, a /.git/ redirect and a kit that filters visitors server-side: 0 of 9 public scans reached its login page. Full chain, IoCs, Sigma and KQL.</description>
+      <category>Threat Intelligence</category>
+      <category>Phishing</category>
+      <category>Email Security</category>
+      <category>OSINT</category>
+    </item>
     <item>
       <title>How far does an offensive agent get on its own?</title>
       <link>https://paolocostanzo.github.io/agente-offensivo-autonomo-holo/</link>

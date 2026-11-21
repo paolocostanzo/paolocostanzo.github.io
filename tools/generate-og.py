@@ -193,6 +193,15 @@ MANIFEST = {
         "footer": "Reproducible lab",
         "badge": "HARD",
     },
+    "anatomy-2": {
+        "out": "anatomy-02-banco-bpm-phishing-chain/og.png",
+        "kicker": "ANATOMY OF… #2 · PHISHING · EMAIL SECURITY",
+        "title": "A BANK PHISH THAT PASSES DMARC",
+        "accent": 2,
+        "subtitle": "Abused CRM via SendGrid · four hosts · 0/9 scans reached the login",
+        "footer": "IoCs · Sigma & KQL · disclosure timeline",
+        "badge": "MEDIUM",
+    },
     "holo": {
         "out": "agente-offensivo-autonomo-holo/og.png",
         "kicker": "AGENTIC AI · OFFENSIVE SECURITY · ACTIVE DIRECTORY",

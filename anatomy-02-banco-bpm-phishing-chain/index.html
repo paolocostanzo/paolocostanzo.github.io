@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en" id="html-root">
+<head>
+  <meta charset="UTF-8"/>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://media.tenor.com https://media1.tenor.com; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self';"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="robots" content="index,follow"/>
+  <title
+    data-it="Anatomy of… #2: un phishing Banco BPM che supera il DMARC"
+    data-en="Anatomy of… #2: a Banco BPM phish that passes DMARC"
+  >Anatomy of… #2: a Banco BPM phish that passes DMARC</title>
+  <meta name="description"
+    data-it="Un account abusato su un CRM immobiliare americano ha spedito, tramite SendGrid, un phishing di una banca italiana: SPF, DKIM e DMARC tutti superati. Fra la mail e il kit ci sono quattro host e cinque redirect, e il kit filtra i visitatori lato server: nessuna scansione pubblica è mai arrivata alla sua pagina di login."
+    data-en="An abused account on a US real-estate CRM sent an Italian bank phish through SendGrid, so SPF, DKIM and DMARC all passed. Four hosts and five redirects stand between the email and the kit, and the kit filters visitors server-side: no public scan ever reached its login page."
+    content="An abused account on a US real-estate CRM sent an Italian bank phish through SendGrid, so SPF, DKIM and DMARC all passed. Four hosts and five redirects stand between the email and the kit, and the kit filters visitors server-side: no public scan ever reached its login page."
+  />
+  <link rel="canonical" href="https://paolocostanzo.github.io/anatomy-02-banco-bpm-phishing-chain/"/>
+  <link rel="icon" type="image/x-icon" href="/favicon.ico"/>
+  <link rel="stylesheet" href="/assets/fonts/fonts.css"/>
+
+  <meta property="og:type" content="article"/>
+  <meta property="og:site_name" content="Paolo Costanzo — Independent Cybersecurity Research"/>
+  <meta property="og:title" content="Anatomy of… #2: a Banco BPM phish that passes DMARC"/>
+  <meta property="og:description" data-it="Un account abusato su un CRM immobiliare americano ha spedito, tramite SendGrid, un phishing di una banca italiana: SPF, DKIM e DMARC tutti superati. Fra la mail e il kit ci sono quattro host e cinque redirect, e il kit filtra i visitatori lato server: nessuna scansione pubblica è mai arrivata alla sua pagina di login." data-en="An abused account on a US real-estate CRM sent an Italian bank phish through SendGrid, so SPF, DKIM and DMARC all passed. Four hosts and five redirects stand between the email and the kit, and the kit filters visitors server-side: no public scan ever reached its login page." content="An abused account on a US real-estate CRM sent an Italian bank phish through SendGrid, so SPF, DKIM and DMARC all passed. Four hosts and five redirects stand between the email and the kit, and the kit filters visitors server-side: no public scan ever reached its login page."/>
+  <meta property="og:url" content="https://paolocostanzo.github.io/anatomy-02-banco-bpm-phishing-chain/"/>
+  <meta property="og:image" content="https://paolocostanzo.github.io/anatomy-02-banco-bpm-phishing-chain/og.png"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta property="og:image:alt" content="A bank phish that passes DMARC — Anatomy of… #2"/>
+  <meta property="article:author" content="Paolo Costanzo"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:image" content="https://paolocostanzo.github.io/anatomy-02-banco-bpm-phishing-chain/og.png"/>
+  <meta name="twitter:title" content="Anatomy of… #2: a Banco BPM phish that passes DMARC"/>
+  <meta name="twitter:description" data-it="Un account abusato su un CRM immobiliare americano ha spedito, tramite SendGrid, un phishing di una banca italiana: SPF, DKIM e DMARC tutti superati. Fra la mail e il kit ci sono quattro host e cinque redirect, e il kit filtra i visitatori lato server: nessuna scansione pubblica è mai arrivata alla sua pagina di login." data-en="An abused account on a US real-estate CRM sent an Italian bank phish through SendGrid, so SPF, DKIM and DMARC all passed. Four hosts and five redirects stand between the email and the kit, and the kit filters visitors server-side: no public scan ever reached its login page." content="An abused account on a US real-estate CRM sent an Italian bank phish through SendGrid, so SPF, DKIM and DMARC all passed. Four hosts and five redirects stand between the email and the kit, and the kit filters visitors server-side: no public scan ever reached its login page."/>
+
+  <meta property="article:published_time" content="2026-11-30T21:00:00+01:00"/>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Anatomy of… #2: a Banco BPM phish that passes DMARC",
+  "image": "https://paolocostanzo.github.io/anatomy-02-banco-bpm-phishing-chain/og.png",
+  "description": "An abused account on a US real-estate CRM sent an Italian bank phish through SendGrid, so SPF, DKIM and DMARC all passed. Four hosts and five redirects stand between the email and the kit, and the kit filters visitors server-side: no public scan ever reached its login page.",
+  "inLanguage": "en",
+  "datePublished": "2026-11-30",
+  "dateModified": "2026-11-30",
+  "author": {
+    "@type": "Person",
+    "name": "Paolo Costanzo",
+    "url": "https://paolocostanzo.com",
+    "jobTitle": "AI & Cloud Security consultant"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Paolo Costanzo"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://paolocostanzo.github.io/anatomy-02-banco-bpm-phishing-chain/"
+  },
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "Anatomy of…"
+  },
+  "keywords": "phishing, Banco BPM, SendGrid abuse, SaaS abuse, DMARC, phishing kit, cloaking, threat intelligence, IoC, Sigma, KQL, Italy",
+  "isAccessibleForFree": true
+}
+  </script>
+
+  <style>
+    :root{
+      --orange:#ff6a00;
+      --orange-faint:rgba(255,106,0,.06);
+      --black:#080808;
+      --surface:#101010;
+      --surface2:#161616;
+      --border:#242424;
+      --text:#e8e8e8;
+      --muted:#777;
+      --green:#00ff88;
+      --red:#ff5555;
+      --yellow:#ffaa00;
+      --mono:'Share Tech Mono',monospace;
+      --sans:'Barlow',sans-serif;
+      --condensed:'Barlow Condensed',sans-serif;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{background:var(--black);color:var(--text);font-family:var(--sans);font-weight:300;line-height:1.7;overflow-x:hidden}
+    a{color:inherit;text-decoration:none}
+    #read-bar{position:fixed;top:0;left:0;height:2px;width:0;background:var(--orange);z-index:200;transition:width .08s linear;pointer-events:none}
+    header{position:sticky;top:0;z-index:100;background:rgba(8,8,8,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+    .header-inner{max-width:960px;margin:0 auto;padding:0 2rem;height:56px;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+    .back-link{font-family:var(--mono);font-size:.75rem;color:var(--muted);letter-spacing:.1em;transition:color .2s}
+    .back-link:hover{color:var(--orange)}
+    .logo{font-family:var(--mono);font-size:.85rem;white-space:nowrap}
+    .logo .dim{color:#fff}.logo .name{color:var(--orange)}
+    .lang-toggle{display:flex;border:1px solid var(--border);overflow:hidden;flex-shrink:0}
+    .lang-btn{font-family:var(--mono);font-size:.65rem;padding:.3rem .6rem;background:transparent;color:var(--muted);border:0;cursor:pointer;letter-spacing:.08em;text-transform:uppercase}
+    .lang-btn.active{background:var(--orange);color:var(--black)}
+    .lang-btn:hover:not(.active){color:var(--orange)}
+    .draft-ribbon{background:rgba(255,170,0,.08);border-bottom:1px solid rgba(255,170,0,.25);color:var(--yellow);font-family:var(--mono);font-size:.67rem;letter-spacing:.12em;text-align:center;padding:.55rem 1rem;text-transform:uppercase}
+    .article-header{max-width:960px;margin:0 auto;padding:4rem 2rem 3rem;border-bottom:1px solid var(--border)}
+    .article-meta{display:flex;align-items:center;gap:1.5rem;margin-bottom:2rem;flex-wrap:wrap}
+    .tag{font-family:var(--mono);font-size:.65rem;color:var(--orange);letter-spacing:.2em;text-transform:uppercase;border:1px solid var(--orange);padding:.2rem .6rem}
+    .meta-item{font-family:var(--mono);font-size:.65rem;color:var(--muted);letter-spacing:.08em}
+    .difficulty-badge{font-family:var(--mono);font-size:.65rem;letter-spacing:.08em;display:flex;align-items:center;gap:.4rem}
+    .dot{width:6px;height:6px;border-radius:50%;background:var(--red)}
+    .auth-wrap{display:flex;align-items:center;gap:.5rem}
+    .auth-bar{width:44px;height:3px;background:var(--border);overflow:hidden;flex-shrink:0}
+    .auth-human{height:100%;background:var(--orange)}
+    .auth-lbl{font-family:var(--mono);font-size:.6rem;color:var(--muted);letter-spacing:.08em}
+    h1{font-family:var(--condensed);font-size:clamp(2.2rem,5vw,3.7rem);font-weight:900;text-transform:uppercase;letter-spacing:-.01em;line-height:1.03;color:var(--text);margin-bottom:1.5rem}
+    .article-intro{font-size:1.12rem;color:#aaa;max-width:790px;line-height:1.8}
+    .article-body{max-width:960px;margin:0 auto;padding:3rem 2rem 5rem}
+    .article-body h2{font-family:var(--condensed);font-size:1.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--text);margin:3.4rem 0 1rem;padding-bottom:.55rem;border-bottom:1px solid var(--border)}
+    .article-body h3{font-family:var(--condensed);font-size:1.2rem;font-weight:700;color:var(--orange);text-transform:uppercase;letter-spacing:.06em;margin:2rem 0 .75rem}
+    .article-body h4{font-family:var(--mono);font-size:.95rem;font-weight:400;color:var(--text);letter-spacing:.02em;margin:1.6rem 0 .5rem}
+    .article-body h4 a{color:var(--text);border-bottom:1px solid #444}
+    .timeline-fig figcaption{font-family:var(--mono);font-size:.78rem;color:var(--muted);margin-top:.6rem;line-height:1.6}
+    .article-body p{font-size:1rem;color:#bbb;line-height:1.85;margin-bottom:1.25rem}
+    .article-body p a,.article-body li a{color:var(--orange);border-bottom:1px solid rgba(255,106,0,.35)}
+    .article-body p a:hover,.article-body li a:hover{border-bottom-color:var(--orange)}
+    .article-body strong{color:var(--text);font-weight:600}
+    .article-body em{color:#999}
+    .article-body ul,.article-body ol{margin:1rem 0 1.35rem 1.5rem}
+    .article-body li{font-size:1rem;color:#bbb;line-height:1.8;margin-bottom:.45rem}
+    .tldr{background:var(--surface2);border:1px solid var(--border);padding:2rem;margin-bottom:3rem}
+    .tldr-label{font-family:var(--mono);font-size:.7rem;color:var(--orange);letter-spacing:.18em;text-transform:uppercase;margin-bottom:1rem}
+    .tldr ul{margin-left:1.25rem}
+    .tldr li{font-size:.92rem;color:var(--text);line-height:1.7;margin-bottom:.55rem}
+    .plain-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--border);border:1px solid var(--border);margin:1.5rem 0}
+    .plain-card{background:var(--surface);padding:1.25rem}
+    .plain-card .k{font-family:var(--mono);font-size:.65rem;color:var(--orange);letter-spacing:.14em;text-transform:uppercase;margin-bottom:.5rem}
+    .plain-card p{font-size:.9rem;color:#bbb;line-height:1.65;margin:0}
+    .plain-boundary{font-size:.86rem!important;color:var(--muted)!important;border-top:1px solid var(--border);padding-top:1rem;margin-top:1.25rem;margin-bottom:0!important}
+    .callout,.callout-red,.callout-green,.callout-draft{padding:1.25rem 1.5rem;margin:2rem 0;border-left:3px solid var(--orange);background:var(--orange-faint);border-top:1px solid rgba(255,106,0,.2);border-right:1px solid rgba(255,106,0,.2);border-bottom:1px solid rgba(255,106,0,.2)}
+    .callout-red{border-left-color:var(--red);background:rgba(255,85,85,.04);border-color:rgba(255,85,85,.2)}
+    .callout-green{border-left-color:var(--green);background:rgba(0,255,136,.03);border-color:rgba(0,255,136,.17)}
+    .callout-draft{border-left-color:var(--yellow);background:rgba(255,170,0,.04);border-color:rgba(255,170,0,.22)}
+    .callout-label{font-family:var(--mono);font-size:.65rem;color:var(--orange);letter-spacing:.18em;text-transform:uppercase;margin-bottom:.5rem}
+    .callout-red .callout-label{color:var(--red)}
+    .callout-green .callout-label{color:var(--green)}
+    .callout-draft .callout-label{color:var(--yellow)}
+    .callout p,.callout-red p,.callout-green p,.callout-draft p{font-size:.92rem;color:var(--text);margin:0}
+    .gif-wrap{margin:2rem auto;max-width:420px;text-align:center}
+    .gif-wrap img{max-width:100%;height:auto;border:1px solid var(--border);display:block;margin:0 auto;border-radius:2px;filter:saturate(0.85) brightness(0.92)}
+    .gif-wrap figcaption{font-family:var(--mono);font-size:0.62rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-top:0.6rem;line-height:1.5}
+    .code-block{background:#0a0a0a;border:1px solid var(--border);border-left:3px solid var(--orange);padding:1.4rem;margin:1.5rem 0;overflow-x:auto}
+    .code-block pre{font-family:var(--mono);font-size:.78rem;color:#bbb;line-height:1.75;white-space:pre}
+    .comment{color:var(--muted)}.danger{color:var(--red)}.ok{color:var(--green)}.warn{color:var(--yellow)}.accent{color:var(--orange)}
+    .flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:.75rem;align-items:center;margin:2rem 0;padding:1.5rem;background:var(--surface);border:1px solid var(--border)}
+    .flow-box{font-family:var(--mono);font-size:.74rem;line-height:1.55;color:var(--text);border:1px solid #333;padding:1rem;text-align:center;min-height:74px;display:flex;align-items:center;justify-content:center}
+    .flow-arrow{font-family:var(--mono);color:var(--orange)}
+    table{width:100%;border-collapse:collapse;margin:1.5rem 0;font-family:var(--mono);font-size:.76rem}
+    th{text-align:left;color:var(--orange);padding:.7rem .75rem;border-bottom:1px solid var(--border);letter-spacing:.08em;text-transform:uppercase;vertical-align:bottom}
+    td{padding:.7rem .75rem;border-bottom:1px solid #1b1b1b;color:#bbb;vertical-align:top}
+    tr:last-child td{border-bottom:0}
+    td strong{color:var(--text)}
+    td:first-child{white-space:nowrap}
+    .table-hint{display:none}
+    .evidence-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--border);border:1px solid var(--border);margin:1.5rem 0}
+    .evidence-card{background:var(--surface);padding:1.25rem}
+    .evidence-card .k{font-family:var(--mono);font-size:.65rem;color:var(--orange);letter-spacing:.12em;text-transform:uppercase;margin-bottom:.45rem}
+    .evidence-card p{font-size:.9rem;margin:0;color:#aaa}
+    .checklist{list-style:none!important;margin-left:0!important}
+    .checklist li{position:relative;padding-left:1.7rem}
+    .checklist li::before{content:'□';position:absolute;left:0;color:var(--orange);font-family:var(--mono)}
+    .checklist.done li::before{content:'✓';color:var(--green)}
+    .source-list{counter-reset:source;list-style:none!important;margin-left:0!important}
+    .source-list li{counter-increment:source;padding-left:2.3rem;position:relative;margin-bottom:.8rem}
+    .source-list li::before{content:'[' counter(source,decimal-leading-zero) ']';position:absolute;left:0;color:var(--orange);font-family:var(--mono)}
+    .source-list a{color:#ddd;border-bottom:1px solid #444}
+    .source-list a:hover{color:var(--orange);border-color:var(--orange)}
+    .source-list a{overflow-wrap:anywhere}
+    .gif-frame{position:relative;display:block}
+    .article-body p code,.article-body li code,.article-body td code,.article-body h3 code,.article-body .tl-text code{font-family:var(--mono);font-size:.86em;color:var(--text);background:#161616;border:1px solid var(--border);padding:.05em .35em;border-radius:2px;overflow-wrap:anywhere}
+    .callout-green p a,.callout-red p a,.callout-draft p a{color:var(--orange);border-bottom:1px solid rgba(255,106,0,.35)}
+    mark.todo{background:#3d3000;color:#ffd466;border:1px dashed #ffaa00;padding:0 .25em;border-radius:2px;font-family:var(--mono);font-size:.84em}
+    .timeline{position:relative;padding-left:2rem;margin:2rem 0}
+    .timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--border)}
+    .tl-item{position:relative;padding:0.75rem 0 1.25rem}
+    .tl-item::before{content:'';position:absolute;left:-2rem;top:1rem;width:8px;height:8px;border-radius:50%;background:var(--orange);border:2px solid var(--black);transform:translateX(-3px)}
+    .tl-date{font-family:var(--mono);font-size:0.68rem;color:var(--orange);letter-spacing:0.1em;margin-bottom:0.3rem}
+    .tl-text{font-size:0.9rem;color:#bbb;line-height:1.7}
+    .tl-text strong{color:var(--text)}
+    .shot{margin:1.75rem 0}
+    .shot img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:2px}
+    .shot figcaption{font-family:var(--mono);font-size:.72rem;color:var(--muted);letter-spacing:.04em;margin-top:.6rem;line-height:1.6}
+    .author-box{max-width:760px;margin:3.5rem auto 0;padding:1.75rem;background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--orange)}
+    .ab-label{font-family:var(--mono);font-size:.65rem;color:var(--muted);letter-spacing:.18em;text-transform:uppercase}
+    .ab-name{font-family:var(--condensed);font-weight:900;font-size:1.5rem;text-transform:uppercase;color:var(--text);letter-spacing:.02em;margin-top:.5rem;line-height:1}
+    .ab-role{font-family:var(--mono);font-size:.68rem;color:var(--orange);margin-top:.45rem;line-height:1.6}
+    .ab-bio{font-size:.9rem;color:var(--muted);line-height:1.65;margin-top:.9rem}
+    .ab-links{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem;align-items:center}
+    .ab-links a{font-family:var(--mono);font-size:.68rem;color:var(--muted);border:1px solid var(--border);padding:.4rem .8rem;letter-spacing:.08em;transition:border-color .2s,color .2s}
+    .ab-links a:hover{border-color:var(--orange);color:var(--orange)}
+    .ab-links a.ab-cta{color:var(--orange);border-color:var(--orange)}
+    .article-footer{border-top:1px solid var(--border);padding:2rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+    .article-footer a{font-family:var(--mono);font-size:.75rem;color:var(--orange);letter-spacing:.08em}
+    .footer-copy{font-family:var(--mono);font-size:.65rem;color:var(--muted)}
+    #back-top{position:fixed;bottom:1.75rem;right:1.75rem;font-family:var(--mono);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:var(--surface);border:1px solid var(--border);padding:.45rem .7rem;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .25s,color .2s,border-color .2s;z-index:150}
+    #back-top.vis{opacity:1;pointer-events:all}
+    #back-top:hover{color:var(--orange);border-color:var(--orange)}
+    @media(max-width:760px){
+      .header-inner,.article-header,.article-body{padding-left:1.25rem;padding-right:1.25rem}
+      h1{font-size:2.15rem}
+      .logo{display:none}
+      .flow{grid-template-columns:1fr;gap:.5rem}
+      .flow-arrow{transform:rotate(90deg);text-align:center}
+      .plain-grid{grid-template-columns:1fr}
+      .evidence-grid{grid-template-columns:1fr}
+      table{display:block;overflow-x:auto;white-space:normal}
+      table td:nth-child(2),table td:nth-child(4),table td:nth-child(5){min-width:12rem}
+      .article-body .table-hint{display:block;font-family:var(--mono);font-size:.65rem;color:var(--muted);letter-spacing:.08em;line-height:1.5;margin:1rem 0 -1rem}
+    }
+      .series-nav{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;margin:0 0 1.4rem;font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
+    .series-nav .series-name{color:var(--orange);margin-right:.35rem}
+    .series-nav a,.series-nav .pt{padding:.22rem .6rem;border:1px solid var(--border);color:#888;text-decoration:none;white-space:nowrap}
+    .series-nav a:hover{color:var(--orange);border-color:var(--orange)}
+    .series-nav .current{border-color:var(--orange);color:#0a0a0a;background:var(--orange)}
+  </style>
+</head>
+
+<body>
+  <div id="read-bar"></div>
+
+  <header>
+    <div class="header-inner">
+      <a class="back-link" href="../" data-it="← indietro" data-en="← back">← back</a>
+      <div class="logo"><span class="dim">nonè</span><span class="dim">@</span><span class="name">costanzo</span><span class="dim">:~$</span></div>
+      <div class="lang-toggle" aria-label="Language selector">
+        <button class="lang-btn" type="button" onclick="setLang('it')" aria-pressed="false">IT</button>
+        <button class="lang-btn active" type="button" onclick="setLang('en')" aria-pressed="true">EN</button>
+      </div>
+    </div>
+  </header>
+
+
+  <div class="article-header">
+    <nav class="series-nav" aria-label="Anatomy of…">
+      <span class="series-name" data-it="Serie · Anatomy of…" data-en="Series · Anatomy of…">Series · Anatomy of…</span>
+      <a href="../crypto-drainer-svuotatasche/" title="Anatomy of a TRON wallet drainer-as-a-service" data-it="#1" data-en="#1">#1</a>
+      <span class="pt current" aria-current="page" data-it="#2" data-en="#2">#2</span>
+    </nav>
+    <div class="article-meta">
+      <span class="tag">Threat Intelligence</span>
+      <span class="tag">Phishing</span>
+      <span class="tag">Email Security</span>
+      <span class="tag">OSINT</span>
+      <span class="tag" style="color:#ff4444;border-color:#ff4444" data-it="DMARC: pass (purtroppo)" data-en="DMARC: pass (sadly)">DMARC: pass (sadly)</span>
+      <span class="meta-item" data-it="30 Nov 2026" data-en="30 Nov 2026">30 Nov 2026</span>
+      <span class="meta-item" data-it="16 min di lettura" data-en="16 min read">16 min read</span>
+      <span class="meta-item">TLP:CLEAR · v1.0</span>
+      <span class="difficulty-badge" style="color:#ffaa00"><span class="dot" style="background:#ffaa00"></span><span data-it="Medio (difficile se ti fidi della spunta verde)" data-en="Medium (hard if you trust the green tick)">Medium (hard if you trust the green tick)</span></span>
+      <div class="auth-wrap">
+        <div class="auth-bar" aria-hidden="true"><div class="auth-human" style="width:80%"></div></div>
+        <span class="auth-lbl" data-it="80% umano · 20% AI" data-en="80% human · 20% AI">80% human · 20% AI</span>
+      </div>
+    </div>
+
+    <h1
+      data-it="Anatomy of… #2: un phishing Banco BPM che supera il DMARC"
+      data-en="Anatomy of… #2: a Banco BPM phish that passes DMARC"
+    >Anatomy of… #2: a Banco BPM phish that passes DMARC</h1>
+
+    <p class="article-intro"
+       data-it="Un account abusato su un CRM immobiliare americano ha spedito, tramite SendGrid, un phishing di una banca italiana: SPF, DKIM e DMARC tutti superati. Fra la mail e il kit ci sono quattro host e cinque redirect, e il kit filtra i visitatori lato server: nessuna scansione pubblica è mai arrivata alla sua pagina di login."
+       data-en="An abused account on a US real-estate CRM sent an Italian bank phish through SendGrid, so SPF, DKIM and DMARC all passed. Four hosts and five redirects stand between the email and the kit, and the kit filters visitors server-side: no public scan ever reached its login page."
+    >An abused account on a US real-estate CRM sent an Italian bank phish through SendGrid, so SPF, DKIM and DMARC all passed. Four hosts and five redirects stand between the email and the kit, and the kit filters visitors server-side: no public scan ever reached its login page.</p>
+  </div>
+
+  <main class="article-body">
+    <!-- BLOG SIGNATURE: keep the TL;DR as the first article-body block. -->
+    <section class="tldr">
+      <div class="tldr-label" data-it="// TL;DR — per chi ha una casella di posta e una banca" data-en="// TL;DR — for those with an inbox and a bank account">// TL;DR — for those with an inbox and a bank account</div>
+      <ul>
+        <li data-it="Una mail &quot;Banco BPM&quot; ricevuta il 19/11/2026 è &lt;strong&gt;autenticata correttamente, ma per brivity.com&lt;/strong&gt; (SPF, DKIM, DMARC pass). La banca compare solo nel nome visualizzato. L'ha generata &lt;strong&gt;Brivity, un CRM immobiliare americano legittimo, tramite un account utente abusato&lt;/strong&gt;, e l'ha consegnata SendGrid. &lt;strong&gt;[Confermato]&lt;/strong&gt;"
+          data-en="A &quot;Banco BPM&quot; email received on 19 Nov 2026 is &lt;strong&gt;correctly authenticated, for brivity.com&lt;/strong&gt; (SPF, DKIM, DMARC pass). The bank appears only in the display name. It was generated by &lt;strong&gt;Brivity, a legitimate US real-estate CRM, through an abused user account&lt;/strong&gt;, and delivered by SendGrid. &lt;strong&gt;[Confirmed]&lt;/strong&gt;">A "Banco BPM" email received on 19 Nov 2026 is <strong>correctly authenticated, for brivity.com</strong> (SPF, DKIM, DMARC pass). The bank appears only in the display name. It was generated by <strong>Brivity, a legitimate US real-estate CRM, through an abused user account</strong>, and delivered by SendGrid. <strong>[Confirmed]</strong></li>
+        <li data-it="Il link attraversa &lt;strong&gt;quattro host: cinque redirect prima del kit, altri due dentro&lt;/strong&gt;. Click-tracking di Brivity → app.brivity.com → un percorso &lt;code&gt;/.git/iky/&lt;/code&gt; su alwaysdata → un sottodominio di un dominio francese ospitato su DigitalOcean. &lt;strong&gt;[Confermato]&lt;/strong&gt;"
+          data-en="The link crosses &lt;strong&gt;four hosts: five redirects before the kit, two more inside it&lt;/strong&gt;. Brivity click-tracking → app.brivity.com → a &lt;code&gt;/.git/iky/&lt;/code&gt; path on alwaysdata → a subdomain of a French domain hosted on DigitalOcean. &lt;strong&gt;[Confirmed]&lt;/strong&gt;">The link crosses <strong>four hosts: five redirects before the kit, two more inside it</strong>. Brivity click-tracking → app.brivity.com → a <code>/.git/iky/</code> path on alwaysdata → a subdomain of a French domain hosted on DigitalOcean. <strong>[Confirmed]</strong></li>
+        <li data-it="Il kit filtra i visitatori lato server. &lt;strong&gt;0 scansioni pubbliche su 9 del kit sono arrivate alla pagina di login&lt;/strong&gt;: hanno ricevuto un 403, un 503 o una risposta vuota, tre dopo aver percorso tutta la catena. L'unica vista della pagina di login è il mio clic. &lt;strong&gt;[Confermato: filtro; Visto dall'autore: pagina di login]&lt;/strong&gt;"
+          data-en="The kit filters visitors server-side. &lt;strong&gt;0 of 9 public scans of the kit host reached the login page&lt;/strong&gt;: they got a 403, a 503 or an empty response, three of them after running the whole chain. The only view of the login page is my own click. &lt;strong&gt;[Confirmed: filtering; Author-observed: login page]&lt;/strong&gt;">The kit filters visitors server-side. <strong>0 of 9 public scans of the kit host reached the login page</strong>: they got a 403, a 503 or an empty response, three of them after running the whole chain. The only view of the login page is my own click. <strong>[Confirmed: filtering; Author-observed: login page]</strong></li>
+        <li data-it="L'URL di login contiene in base64 &lt;strong&gt;User-Agent, IP e anno:mese:giorno della settimana&lt;/strong&gt;: un token vero rivela l'IP di chi ha cliccato. &lt;strong&gt;[Visto dall'autore, un token]&lt;/strong&gt;"
+          data-en="The login URL carries base64 of &lt;strong&gt;User-Agent, IP and year:month:weekday&lt;/strong&gt;, so a real token leaks the clicker's IP. &lt;strong&gt;[Author-observed, one token]&lt;/strong&gt;">The login URL carries base64 of <strong>User-Agent, IP and year:month:weekday</strong>, so a real token leaks the clicker's IP. <strong>[Author-observed, one token]</strong></li>
+        <li data-it="Una seconda piattaforma SaaS (Recruiteze, software per il recruiting) ha consegnato link verso lo stesso kit: &lt;strong&gt;almeno dieci link di tracciamento distinti&lt;/strong&gt; sono finiti su urlscan fra il 17 e il 19/11. &lt;strong&gt;[Probabile: più destinatari]&lt;/strong&gt;"
+          data-en="A second SaaS platform (Recruiteze, recruiting software) delivered links to the same kit: &lt;strong&gt;at least ten distinct tracking links&lt;/strong&gt; reached urlscan between 17 and 19 Nov. &lt;strong&gt;[Likely: multiple recipients]&lt;/strong&gt;">A second SaaS platform (Recruiteze, recruiting software) delivered links to the same kit: <strong>at least ten distinct tracking links</strong> reached urlscan between 17 and 19 Nov. <strong>[Likely: multiple recipients]</strong></li>
+        <li data-it="Segnalato il 19/11 a CERT-AGID, CSIRT Italia, DigitalOcean e Openprovider/registrar.eu. Al 30/11 il nome del kit non puntava più a DigitalOcean. &lt;strong&gt;[Confermato: DNS]&lt;/strong&gt; Più che una storia di phishing è una storia di fiducia nel cloud: ogni passaggio prima del kit è un servizio legittimo che fa esattamente ciò per cui è stato costruito."
+          data-en="Reported on 19 Nov to CERT-AGID, CSIRT Italia, DigitalOcean and Openprovider/registrar.eu. By 30 Nov the kit's hostname no longer pointed to DigitalOcean. &lt;strong&gt;[Confirmed: DNS]&lt;/strong&gt; Less a phishing story than a cloud-trust story: every hop before the kit is a legitimate service doing exactly what it was built to do.">Reported on 19 Nov to CERT-AGID, CSIRT Italia, DigitalOcean and Openprovider/registrar.eu. By 30 Nov the kit's hostname no longer pointed to DigitalOcean. <strong>[Confirmed: DNS]</strong> Less a phishing story than a cloud-trust story: every hop before the kit is a legitimate service doing exactly what it was built to do.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 data-it="01 — La mail. Autenticata, ma non dalla banca." data-en="01 — The email. Authenticated, but not by the bank.">01 — The email. Authenticated, but not by the bank.</h2>
+      <p data-it="Stavolta nessuna Pasqua è stata maltrattata (il #1 me ne è costata una): solo un giovedì pomeriggio e una mail che non avrei dovuto guardare due volte."
+        data-en="No Easter was harmed this time (the #1 cost me one): just a Thursday afternoon and an email I was not supposed to look at twice.">No Easter was harmed this time (the #1 cost me one): just a Thursday afternoon and an email I was not supposed to look at twice.</p>
+      <figure class="shot" data-it="&lt;img src=&quot;fig2-email.png&quot; alt=&quot;La mail di phishing così come è arrivata, logo Banco BPM pixelato. Il testo chiede al &amp;quot;gentile cliente&amp;quot; di seguire le istruzioni per evitare la sospensione dei servizi online; in fondo c'è il footer standard di disiscrizione di Brivity, &amp;quot;Don't want to receive periodic emails from this real estate team anymore?&amp;quot;&quot; loading=&quot;lazy&quot;&gt;&lt;figcaption&gt;La mail di phishing così come è arrivata, logo Banco BPM pixelato. Il testo chiede al &quot;gentile cliente&quot; di seguire le istruzioni per evitare la sospensione dei servizi online; in fondo c'è il footer standard di disiscrizione di Brivity, &quot;Don't want to receive periodic emails from this real estate team anymore?&quot;&lt;/figcaption&gt;"
+        data-en="&lt;img src=&quot;fig2-email.png&quot; alt=&quot;The phishing email as received, Banco BPM logo pixelated. The body asks the &amp;quot;dear customer&amp;quot; to follow instructions to avoid the suspension of their online services; the footer is Brivity's standard unsubscribe text, &amp;quot;Don't want to receive periodic emails from this real estate team anymore?&amp;quot;&quot; loading=&quot;lazy&quot;&gt;&lt;figcaption&gt;The phishing email as received, Banco BPM logo pixelated. The body asks the &quot;dear customer&quot; to follow instructions to avoid the suspension of their online services; the footer is Brivity's standard unsubscribe text, &quot;Don't want to receive periodic emails from this real estate team anymore?&quot;&lt;/figcaption&gt;"><img src="fig2-email.png" alt="The phishing email as received, Banco BPM logo pixelated. The body asks the &quot;dear customer&quot; to follow instructions to avoid the suspension of their online services; the footer is Brivity's standard unsubscribe text, &quot;Don't want to receive periodic emails from this real estate team anymore?&quot;" loading="lazy"><figcaption>The phishing email as received, Banco BPM logo pixelated. The body asks the "dear customer" to follow instructions to avoid the suspension of their online services; the footer is Brivity's standard unsubscribe text, "Don't want to receive periodic emails from this real estate team anymore?"</figcaption></figure>
+      <p data-it="Oggetto: &lt;em&gt;&quot;Agisca Ora per Evitare la Sospensione dei Suoi Servizi Online&quot;&lt;/em&gt;. Inviata il 19/11 alle 13:17 UTC."
+        data-en="Subject: &lt;em&gt;&quot;Agisca Ora per Evitare la Sospensione dei Suoi Servizi Online&quot;&lt;/em&gt; (&quot;Act now to avoid the suspension of your online services&quot;). Sent 19 Nov, 13:17 UTC.">Subject: <em>"Agisca Ora per Evitare la Sospensione dei Suoi Servizi Online"</em> ("Act now to avoid the suspension of your online services"). Sent 19 Nov, 13:17 UTC.</p>
+      <div class="code-block"><pre>From:      "Banco BPM" &lt;messages@brivity[.]com&gt;
+Reply-To:  office-noreply@bpm[.]it    // decoy, not controlled by the actor
+To:        info-enoreply@bpm[.]it     // decoy; the real recipient is only in Delivered-To
+Authentication: spf=pass  dkim=pass (d=brivity.com)  dmarc=pass (header.from=brivity.com)</pre></div>
+      <ul>
+        <li data-it="&lt;strong&gt;Mittente.&lt;/strong&gt; Il selettore DKIM di brivity.com è delegato a SendGrid: è l'autenticazione di dominio di Brivity stessa, non un account SendGrid dell'attaccante. Il Message-ID mostra che il messaggio è stato generato dall'applicazione del CRM. brivity.com esiste dal 2011 e pubblica un DMARC &lt;code&gt;p=quarantine&lt;/code&gt;. &lt;strong&gt;[Confermato]&lt;/strong&gt; È stato abusato un account utente di Brivity; se compromesso o creato apposta non si sa, e niente indica una violazione della piattaforma. &lt;strong&gt;[Probabile]&lt;/strong&gt;"
+          data-en="&lt;strong&gt;Sender.&lt;/strong&gt; The DKIM selector of brivity.com is delegated to SendGrid: it is Brivity's own domain authentication, not an attacker's SendGrid account. The Message-ID shows the message was generated by the CRM application. brivity.com dates from 2011 and publishes DMARC &lt;code&gt;p=quarantine&lt;/code&gt;. &lt;strong&gt;[Confirmed]&lt;/strong&gt; A Brivity user account was abused; whether it was compromised or created for the purpose is unknown, and nothing points to a breach of the platform. &lt;strong&gt;[Likely]&lt;/strong&gt;"><strong>Sender.</strong> The DKIM selector of brivity.com is delegated to SendGrid: it is Brivity's own domain authentication, not an attacker's SendGrid account. The Message-ID shows the message was generated by the CRM application. brivity.com dates from 2011 and publishes DMARC <code>p=quarantine</code>. <strong>[Confirmed]</strong> A Brivity user account was abused; whether it was compromised or created for the purpose is unknown, and nothing points to a breach of the platform. <strong>[Likely]</strong></li>
+        <li data-it="&lt;strong&gt;Omoglifi cirillici nella firma.&lt;/strong&gt; &quot;ВРМ GRUPPO ВANCARIO&quot; per una persona si legge &quot;BPM&quot;, per un filtro a parole chiave non è niente. Attenzione a dove stanno: nel corpo, non nel nome visualizzato, che è un &quot;Banco BPM&quot; in caratteri latini. &lt;strong&gt;[Confermato]&lt;/strong&gt; Il cirillico: il travestimento più economico dopo i baffi finti."
+          data-en="&lt;strong&gt;Cyrillic homoglyphs in the signature.&lt;/strong&gt; &quot;ВРМ GRUPPO ВANCARIO&quot; reads as &quot;BPM&quot; to a person and as nothing to a keyword filter. Note where they are: in the body, not in the display name, which is plain Latin &quot;Banco BPM&quot;. &lt;strong&gt;[Confirmed]&lt;/strong&gt; Cyrillic: the cheapest disguise since the fake moustache."><strong>Cyrillic homoglyphs in the signature.</strong> "ВРМ GRUPPO ВANCARIO" reads as "BPM" to a person and as nothing to a keyword filter. Note where they are: in the body, not in the display name, which is plain Latin "Banco BPM". <strong>[Confirmed]</strong> Cyrillic: the cheapest disguise since the fake moustache.</li>
+        <li data-it="&lt;strong&gt;Il footer.&lt;/strong&gt; &quot;…this real estate team…&quot; è il footer standard di disiscrizione di Brivity, un altro segno che la mail è partita da dentro il CRM. Il logo è caricato direttamente dal sito ufficiale della banca. &lt;strong&gt;[Confermato]&lt;/strong&gt;"
+          data-en="&lt;strong&gt;The footer.&lt;/strong&gt; &quot;…this real estate team…&quot; is Brivity's standard unsubscribe footer, one more sign the message left from inside the CRM. The logo is hotlinked from the bank's official site. &lt;strong&gt;[Confirmed]&lt;/strong&gt;"><strong>The footer.</strong> "…this real estate team…" is Brivity's standard unsubscribe footer, one more sign the message left from inside the CRM. The logo is hotlinked from the bank's official site. <strong>[Confirmed]</strong></li>
+      </ul>
+      <figure class="gif-wrap" style="max-width:340px">
+        <img src="https://media.tenor.com/PkcJ0ZaSJesAAAAC/ajeje-brazorf.gif" alt="Aldo Baglio introducing himself as &quot;Ajeje Brazorf&quot; — Aldo, Giovanni e Giacomo" data-it="Aldo Baglio si presenta come &quot;Ajeje Brazorf&quot; — Aldo, Giovanni e Giacomo" data-en="Aldo Baglio introducing himself as &quot;Ajeje Brazorf&quot; — Aldo, Giovanni e Giacomo" loading="lazy" referrerpolicy="no-referrer" width="400" height="276"/>
+        <figcaption data-it="// «ajeje brazorf»: il nome visualizzato dice una cosa, il dkim dice un crm immobiliare"
+          data-en="// «ajeje brazorf» (aldo's fake name): the display name says one thing, dkim says a real-estate crm">// «ajeje brazorf» (aldo's fake name): the display name says one thing, dkim says a real-estate crm</figcaption>
+      </figure>
+      <div class="callout-green">
+        <div class="callout-label" data-it="INTESTAZIONI IN 30 SECONDI" data-en="HEADERS IN 30 SECONDS">HEADERS IN 30 SECONDS</div>
+        <p data-it="Quattro controlli che fermano questa mail senza bisogno di threat intelligence: &lt;strong&gt;il &lt;code&gt;d=&lt;/code&gt; del DKIM non è il brand del nome visualizzato&lt;/strong&gt;; &lt;strong&gt;il &lt;code&gt;To:&lt;/code&gt; è diverso dal &lt;code&gt;Delivered-To&lt;/code&gt;&lt;/strong&gt;; &lt;strong&gt;il &lt;code&gt;Reply-To&lt;/code&gt; è sul dominio della banca e il &lt;code&gt;From&lt;/code&gt; no&lt;/strong&gt;; &lt;strong&gt;il corpo finisce con il footer di una piattaforma di invio&lt;/strong&gt;. Uno da solo è debole. Tutti insieme sono difficili da spiegare."
+          data-en="Four checks that catch this email without any threat intel: &lt;strong&gt;DKIM &lt;code&gt;d=&lt;/code&gt; is not the brand in the display name&lt;/strong&gt;; &lt;strong&gt;&lt;code&gt;To:&lt;/code&gt; differs from &lt;code&gt;Delivered-To&lt;/code&gt;&lt;/strong&gt;; &lt;strong&gt;&lt;code&gt;Reply-To&lt;/code&gt; sits on the bank's domain while &lt;code&gt;From&lt;/code&gt; does not&lt;/strong&gt;; &lt;strong&gt;the body ends with a sending platform's footer&lt;/strong&gt;. Any one is weak. Together they are hard to explain.">Four checks that catch this email without any threat intel: <strong>DKIM <code>d=</code> is not the brand in the display name</strong>; <strong><code>To:</code> differs from <code>Delivered-To</code></strong>; <strong><code>Reply-To</code> sits on the bank's domain while <code>From</code> does not</strong>; <strong>the body ends with a sending platform's footer</strong>. Any one is weak. Together they are hard to explain.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2 data-it="02 — La catena. Quattro host, sette passaggi, nessuno sospetto da solo." data-en="02 — The chain. Four hosts, seven hops, none suspicious on its own.">02 — The chain. Four hosts, seven hops, none suspicious on its own.</h2>
+      <p data-it="La catena viene da una scansione pubblica di urlscan del 19/11 alle 13:43 UTC, lanciata dall'Italia sul link di &lt;strong&gt;un altro destinatario&lt;/strong&gt;. Non la linko perché contiene gli identificativi di tracciamento di quella persona."
+        data-en="The chain comes from a public urlscan run of 19 Nov, 13:43 UTC, submitted from Italy for &lt;strong&gt;another recipient's&lt;/strong&gt; link. I don't link it because it contains that recipient's tracking identifiers.">The chain comes from a public urlscan run of 19 Nov, 13:43 UTC, submitted from Italy for <strong>another recipient's</strong> link. I don't link it because it contains that recipient's tracking identifiers.</p>
+      <figure class="shot" data-it="&lt;img src=&quot;fig1-chain.svg&quot; alt=&quot;Figura 1 — La catena: la mail passa dal click-tracking di Brivity (tre redirect), dal registratore di clic del CRM, da un redirect in /.git/ su alwaysdata e da due redirect dentro il kit su DigitalOcean. Ogni scansione pubblica che ha percorso tutta la catena finisce su una pagina 403; solo il clic dell'autore è arrivato alla pagina di login.&quot; loading=&quot;lazy&quot;&gt;&lt;figcaption&gt;Figura 1 — La catena: la mail passa dal click-tracking di Brivity (tre redirect), dal registratore di clic del CRM, da un redirect in /.git/ su alwaysdata e da due redirect dentro il kit su DigitalOcean. Ogni scansione pubblica che ha percorso tutta la catena finisce su una pagina 403; solo il clic dell'autore è arrivato alla pagina di login.&lt;/figcaption&gt;"
+        data-en="&lt;img src=&quot;fig1-chain.svg&quot; alt=&quot;Figure 1 — The chain: the email leads through Brivity click-tracking (three redirects), the CRM's own click logger, a /.git/ redirect on alwaysdata and two redirects inside the kit on DigitalOcean. Every public scan that ran the full chain ends on a 403 page; only the author's own click reached the login page.&quot; loading=&quot;lazy&quot;&gt;&lt;figcaption&gt;Figure 1 — The chain: the email leads through Brivity click-tracking (three redirects), the CRM's own click logger, a /.git/ redirect on alwaysdata and two redirects inside the kit on DigitalOcean. Every public scan that ran the full chain ends on a 403 page; only the author's own click reached the login page.&lt;/figcaption&gt;"><img src="fig1-chain.svg" alt="Figure 1 — The chain: the email leads through Brivity click-tracking (three redirects), the CRM's own click logger, a /.git/ redirect on alwaysdata and two redirects inside the kit on DigitalOcean. Every public scan that ran the full chain ends on a 403 page; only the author's own click reached the login page." loading="lazy"><figcaption>Figure 1 — The chain: the email leads through Brivity click-tracking (three redirects), the CRM's own click logger, a /.git/ redirect on alwaysdata and two redirects inside the kit on DigitalOcean. Every public scan that ran the full chain ends on a 403 page; only the author's own click reached the login page.</figcaption></figure>
+      <div class="code-block"><pre>content.brivity[.]com/ls/click?upn=&lt;redacted&gt;        307, 307, 302   // SendGrid link tracking (CloudFront)
+app.brivity[.]com/api/v2/email_events/track_click    302             // the CRM logs the click
+dinace.alwaysdata[.]net/.git/iky/                    302             // redirector on a PaaS
+ww1-bpm-accessoconfirmaziones.aopeinture[.]fr/nzm-v3s/            302   // inside the kit from here on
+  .../nzm-v3s/inde1.php                              302             // server-side filter
+  .../nzm-v3s/403.php                                403, 194 bytes  // where this scan ended</pre></div>
+      <p data-it="La scansione &lt;strong&gt;finisce su &lt;code&gt;403.php&lt;/code&gt;&lt;/strong&gt;. Il ramo &lt;code&gt;Bpm-home.php?token=&lt;/code&gt; viene &lt;strong&gt;solo&lt;/strong&gt; dal mio clic (§11). Tutta la catena ha impiegato circa 13 secondi (13:42:56 → 13:43:09). &lt;strong&gt;[Confermato]&lt;/strong&gt; Più passaggi di mano di una pratica all'anagrafe, e più veloci."
+        data-en="The scan &lt;strong&gt;ends on &lt;code&gt;403.php&lt;/code&gt;&lt;/strong&gt;. The &lt;code&gt;Bpm-home.php?token=&lt;/code&gt; branch comes &lt;strong&gt;only&lt;/strong&gt; from my own click (§11). The whole chain ran in about 13 seconds (13:42:56 → 13:43:09). &lt;strong&gt;[Confirmed]&lt;/strong&gt; That is more handoffs than a form at the registry office, and faster.">The scan <strong>ends on <code>403.php</code></strong>. The <code>Bpm-home.php?token=</code> branch comes <strong>only</strong> from my own click (§11). The whole chain ran in about 13 seconds (13:42:56 → 13:43:09). <strong>[Confirmed]</strong> That is more handoffs than a form at the registry office, and faster.</p>
+      <p data-it="Ogni host, preso da solo, è pulito: un CRM americano, un PaaS francese, un dominio di quasi 20 mesi con un sito dall'aria vera. La reputazione basata sull'età del dominio non ha appigli. L'FQDN del kit però contiene letteralmente &lt;code&gt;bpm-accessoconfirmaziones&lt;/code&gt; e ha ricevuto un certificato Let's Encrypt nuovo: &lt;strong&gt;chi sorveglia la Certificate Transparency per il proprio brand poteva vederlo arrivare&lt;/strong&gt; (query nel §06)."
+        data-en="Each host is clean on its own: a US CRM, a French PaaS, a domain almost 20 months old with a real-looking site. Domain-age reputation has nothing to work with. The FQDN of the kit, though, literally contains &lt;code&gt;bpm-accessoconfirmaziones&lt;/code&gt; and got a fresh Let's Encrypt certificate: &lt;strong&gt;anyone watching Certificate Transparency for their brand could have seen it coming&lt;/strong&gt; (query in §06).">Each host is clean on its own: a US CRM, a French PaaS, a domain almost 20 months old with a real-looking site. Domain-age reputation has nothing to work with. The FQDN of the kit, though, literally contains <code>bpm-accessoconfirmaziones</code> and got a fresh Let's Encrypt certificate: <strong>anyone watching Certificate Transparency for their brand could have seen it coming</strong> (query in §06).</p>
+      <p data-it="&lt;strong&gt;Il passaggio da &lt;code&gt;/.git/&lt;/code&gt;.&lt;/strong&gt; Il redirect sta sotto &lt;code&gt;/.git/iky/&lt;/code&gt; in un sottodominio gratuito &lt;code&gt;*.alwaysdata.net&lt;/code&gt;. Il perché non si sa: mimetizzarsi fra i file di deploy, sfuggire alle regole che ignorano i percorsi di sviluppo, o semplice comodità. &lt;em&gt;Non&lt;/em&gt; serve a evitare gli scanner, che &lt;code&gt;/.git/&lt;/code&gt; lo sondano di continuo. &lt;strong&gt;[Possibile]&lt;/strong&gt;"
+        data-en="&lt;strong&gt;The &lt;code&gt;/.git/&lt;/code&gt; hop.&lt;/strong&gt; The redirect lives under &lt;code&gt;/.git/iky/&lt;/code&gt; on a free &lt;code&gt;*.alwaysdata.net&lt;/code&gt; subdomain. Why is unknown: blending in with deployment files, evading rules that skip development paths, or convenience. It is &lt;em&gt;not&lt;/em&gt; scanner avoidance, since scanners probe &lt;code&gt;/.git/&lt;/code&gt; constantly. &lt;strong&gt;[Possible]&lt;/strong&gt;"><strong>The <code>/.git/</code> hop.</strong> The redirect lives under <code>/.git/iky/</code> on a free <code>*.alwaysdata.net</code> subdomain. Why is unknown: blending in with deployment files, evading rules that skip development paths, or convenience. It is <em>not</em> scanner avoidance, since scanners probe <code>/.git/</code> constantly. <strong>[Possible]</strong></p>
+      <div class="callout-draft">
+        <div class="callout-label" data-it="SEGNALE PER CHI DIFENDE" data-en="SIGNAL FOR DEFENDERS">SIGNAL FOR DEFENDERS</div>
+        <p data-it="Un redirect 30x servito da un percorso &lt;code&gt;/.git/&lt;/code&gt; è anomalo di per sé. Per segnalarlo non serve conoscere questa campagna, ma prima va validato sui log del proprio proxy."
+          data-en="A 30x redirect served from a &lt;code&gt;/.git/&lt;/code&gt; path is anomalous in itself. You don't need to know this campaign to alert on it, but validate on your own proxy logs first.">A 30x redirect served from a <code>/.git/</code> path is anomalous in itself. You don't need to know this campaign to alert on it, but validate on your own proxy logs first.</p>
+      </div>
+      <p data-it="Dal pomeriggio del 19/11 anche questo passaggio respinge gli scanner: quattro scansioni successive di link Brivity (15:18–19:31 UTC) si sono fermate qui con un 403. &lt;strong&gt;[Confermato]&lt;/strong&gt; Il 21/11 ho riaperto il mio link da una sandbox, via Tor e da un telefono su rete mobile italiana: tutti e tre i tentativi si sono fermati qui, su una pagina &quot;Forbidden&quot; generica di Apache, non sul 403 da 194 byte del kit. Link a uso singolo, passaggio chiuso dall'attore o intervento del provider: da fuori non si vede. &lt;strong&gt;[Visto dall'autore; causa Possibile]&lt;/strong&gt;"
+        data-en="From the afternoon of 19 Nov this hop also refused scanners: four later scans of Brivity links (15:18–19:31 UTC) stopped there with a 403. &lt;strong&gt;[Confirmed]&lt;/strong&gt; On 21 Nov I reopened my own link from a sandbox, over Tor and from a phone on Italian mobile data: all three stopped at this hop with a generic Apache &quot;Forbidden&quot; page, not the kit's 194-byte 403. Single-use link, actor shutting the hop, or provider action: not observable from outside. &lt;strong&gt;[Author-observed; cause Possible]&lt;/strong&gt;">From the afternoon of 19 Nov this hop also refused scanners: four later scans of Brivity links (15:18–19:31 UTC) stopped there with a 403. <strong>[Confirmed]</strong> On 21 Nov I reopened my own link from a sandbox, over Tor and from a phone on Italian mobile data: all three stopped at this hop with a generic Apache "Forbidden" page, not the kit's 194-byte 403. Single-use link, actor shutting the hop, or provider action: not observable from outside. <strong>[Author-observed; cause Possible]</strong></p>
+      <p data-it="&lt;strong&gt;Destinatari.&lt;/strong&gt; Oltre alla mia mail, le scansioni pubbliche mostrano &lt;strong&gt;almeno dieci link di tracciamento distinti&lt;/strong&gt; (Brivity e Recruiteze) fra il 17 e il 19/11. Vuol dire più invii su almeno due piattaforme, non quante persone abbiano inserito dati. &lt;strong&gt;[Probabile]&lt;/strong&gt;"
+        data-en="&lt;strong&gt;Recipients.&lt;/strong&gt; Besides my email, public scans show &lt;strong&gt;at least ten distinct click-tracking links&lt;/strong&gt; (Brivity and Recruiteze) between 17 and 19 Nov. That means multiple sends on at least two platforms, not how many people entered data. &lt;strong&gt;[Likely]&lt;/strong&gt;"><strong>Recipients.</strong> Besides my email, public scans show <strong>at least ten distinct click-tracking links</strong> (Brivity and Recruiteze) between 17 and 19 Nov. That means multiple sends on at least two platforms, not how many people entered data. <strong>[Likely]</strong></p>
+      <figure class="gif-wrap" style="max-width:320px">
+        <img src="https://media.tenor.com/rrpBTjQ4uQgAAAAC/pink-panther-tiptoeing.gif" alt="The Pink Panther tiptoeing" data-it="La Pantera Rosa che cammina in punta di piedi" data-en="The Pink Panther tiptoeing" loading="lazy" referrerpolicy="no-referrer" width="498" height="373"/>
+        <figcaption data-it="// un redirect in punta di piedi dentro /.git/, dove non guarda nessuno. tranne ogni scanner del mondo"
+          data-en="// a redirect tiptoeing through /.git/, where nobody looks. except every scanner on earth">// a redirect tiptoeing through /.git/, where nobody looks. except every scanner on earth</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2 data-it="03 — Il kit. Un 403 per tutti gli altri." data-en="03 — The kit. A 403 for everyone else.">03 — The kit. A 403 for everyone else.</h2>
+      <p data-it="L'unica pagina della catena che dice esattamente quello che pensa. I percorsi qui sotto sono stati osservati &lt;strong&gt;in scansioni pubbliche di terzi&lt;/strong&gt;, tranne &lt;code&gt;Bpm-home.php&lt;/code&gt;, che viene solo dal mio clic."
+        data-en="The only page in this chain that means exactly what it says. The paths below were observed &lt;strong&gt;in public third-party scans&lt;/strong&gt;, except &lt;code&gt;Bpm-home.php&lt;/code&gt;, which comes only from my click.">The only page in this chain that means exactly what it says. The paths below were observed <strong>in public third-party scans</strong>, except <code>Bpm-home.php</code>, which comes only from my click.</p>
+      <table>
+        <thead>
+          <tr>
+            <th data-it="Percorso" data-en="Path">Path</th>
+            <th data-it="Comportamento osservato" data-en="Observed behaviour">Observed behaviour</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-it="&lt;code&gt;/nzm-v3s/&lt;/code&gt;" data-en="&lt;code&gt;/nzm-v3s/&lt;/code&gt;"><code>/nzm-v3s/</code></td>
+            <td data-it="302 verso &lt;code&gt;inde.php&lt;/code&gt; (visita diretta) o &lt;code&gt;inde1.php&lt;/code&gt; (dalla catena)" data-en="302 to &lt;code&gt;inde.php&lt;/code&gt; (direct visit) or &lt;code&gt;inde1.php&lt;/code&gt; (via the chain)">302 to <code>inde.php</code> (direct visit) or <code>inde1.php</code> (via the chain)</td>
+          </tr>
+          <tr>
+            <td data-it="&lt;code&gt;/nzm-v3s/inde.php&lt;/code&gt;" data-en="&lt;code&gt;/nzm-v3s/inde.php&lt;/code&gt;"><code>/nzm-v3s/inde.php</code></td>
+            <td data-it="503 &quot;Service Unavailable&quot;, 6.606 byte (&lt;a href=&quot;https://urlscan.io/result/01a1f3fa-5c66-759c-adf1-94ab1fc56c7b/&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;urlscan, 19/11 13:23Z&lt;/a&gt;)" data-en="503 &quot;Service Unavailable&quot;, 6,606 bytes (&lt;a href=&quot;https://urlscan.io/result/01a1f3fa-5c66-759c-adf1-94ab1fc56c7b/&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;urlscan, 19 Nov 13:23Z&lt;/a&gt;)">503 "Service Unavailable", 6,606 bytes (<a href="https://urlscan.io/result/01a1f3fa-5c66-759c-adf1-94ab1fc56c7b/" target="_blank" rel="noopener noreferrer">urlscan, 19 Nov 13:23Z</a>)</td>
+          </tr>
+          <tr>
+            <td data-it="&lt;code&gt;/nzm-v3s/inde1.php&lt;/code&gt;" data-en="&lt;code&gt;/nzm-v3s/inde1.php&lt;/code&gt;"><code>/nzm-v3s/inde1.php</code></td>
+            <td data-it="302 verso &lt;code&gt;403.php&lt;/code&gt; in tutte le scansioni osservate" data-en="302 to &lt;code&gt;403.php&lt;/code&gt; in every scan observed">302 to <code>403.php</code> in every scan observed</td>
+          </tr>
+          <tr>
+            <td data-it="&lt;code&gt;/nzm-v3s/403.php&lt;/code&gt;" data-en="&lt;code&gt;/nzm-v3s/403.php&lt;/code&gt;"><code>/nzm-v3s/403.php</code></td>
+            <td data-it="403 Forbidden, 194 byte" data-en="403 Forbidden, 194 bytes">403 Forbidden, 194 bytes</td>
+          </tr>
+          <tr>
+            <td data-it="&lt;code&gt;/nzm-v3s/Bpm-home.php?token=…&lt;/code&gt;" data-en="&lt;code&gt;/nzm-v3s/Bpm-home.php?token=…&lt;/code&gt;"><code>/nzm-v3s/Bpm-home.php?token=…</code></td>
+            <td data-it="pagina di login, &lt;strong&gt;vista solo dall'autore (n=1)&lt;/strong&gt;" data-en="login page, &lt;strong&gt;author-observed only (n=1)&lt;/strong&gt;">login page, <strong>author-observed only (n=1)</strong></td>
+          </tr>
+          <tr>
+            <td data-it="&lt;code&gt;/nzm-v3s/update_status.php?rand=…&lt;/code&gt;" data-en="&lt;code&gt;/nzm-v3s/update_status.php?rand=…&lt;/code&gt;"><code>/nzm-v3s/update_status.php?rand=…</code></td>
+            <td data-it="risposta vuota, imposta un cookie (&lt;a href=&quot;https://urlscan.io/result/01a1f48a-89ea-76f5-9ef1-fb21b1892e5d/&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;urlscan, 19/11 16:01Z&lt;/a&gt;)" data-en="empty response, sets one cookie (&lt;a href=&quot;https://urlscan.io/result/01a1f48a-89ea-76f5-9ef1-fb21b1892e5d/&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;urlscan, 19 Nov 16:01Z&lt;/a&gt;)">empty response, sets one cookie (<a href="https://urlscan.io/result/01a1f48a-89ea-76f5-9ef1-fb21b1892e5d/" target="_blank" rel="noopener noreferrer">urlscan, 19 Nov 16:01Z</a>)</td>
+          </tr>
+        </tbody>
+      </table>
+      <ul>
+        <li data-it="&lt;strong&gt;Chi riceve il 403.&lt;/strong&gt; Percorrere tutta la catena non basta: la scansione delle 13:43Z dall'Italia e le due del 17/11 sono passate dai link di tracciamento e hanno ricevuto comunque il 403. Il criterio (reputazione dell'IP o dell'ASN, user agent, link a uso singolo, tempi) da fuori non si vede. &lt;strong&gt;[Confermato: filtro; Possibile: criterio]&lt;/strong&gt;"
+          data-en="&lt;strong&gt;Who gets the 403.&lt;/strong&gt; Running the full chain does not help: the 13:43Z scan from Italy and both 17 Nov scans went through tracking links and still got the 403. The criterion (IP or ASN reputation, user agent, single-use links, timing) is not observable from outside. &lt;strong&gt;[Confirmed: filtering; Possible: criterion]&lt;/strong&gt;"><strong>Who gets the 403.</strong> Running the full chain does not help: the 13:43Z scan from Italy and both 17 Nov scans went through tracking links and still got the 403. The criterion (IP or ASN reputation, user agent, single-use links, timing) is not observable from outside. <strong>[Confirmed: filtering; Possible: criterion]</strong></li>
+        <li data-it="&lt;strong&gt;Non è DataDome.&lt;/strong&gt; urlscan segnala DataDome sulla catena, ma il cookie &lt;code&gt;datadome&lt;/code&gt; appartiene a &lt;code&gt;.brivity.com&lt;/code&gt;: protegge il CRM legittimo, non il kit. Il 403 viene dalla logica PHP del kit. &lt;strong&gt;[Confermato]&lt;/strong&gt;"
+          data-en="&lt;strong&gt;Not DataDome.&lt;/strong&gt; urlscan flags DataDome on the chain, but the &lt;code&gt;datadome&lt;/code&gt; cookie belongs to &lt;code&gt;.brivity.com&lt;/code&gt;: it protects the legitimate CRM, not the kit. The 403 comes from the kit's own PHP logic. &lt;strong&gt;[Confirmed]&lt;/strong&gt;"><strong>Not DataDome.</strong> urlscan flags DataDome on the chain, but the <code>datadome</code> cookie belongs to <code>.brivity.com</code>: it protects the legitimate CRM, not the kit. The 403 comes from the kit's own PHP logic. <strong>[Confirmed]</strong></li>
+        <li data-it="&lt;strong&gt;Stack.&lt;/strong&gt; nginx, &lt;code&gt;PHP/8.4.27&lt;/code&gt; e Plesk (&lt;code&gt;PleskLin&lt;/code&gt;). &lt;strong&gt;[Confermato]&lt;/strong&gt;"
+          data-en="&lt;strong&gt;Stack.&lt;/strong&gt; nginx, &lt;code&gt;PHP/8.4.27&lt;/code&gt; and Plesk (&lt;code&gt;PleskLin&lt;/code&gt;). &lt;strong&gt;[Confirmed]&lt;/strong&gt;"><strong>Stack.</strong> nginx, <code>PHP/8.4.27</code> and Plesk (<code>PleskLin</code>). <strong>[Confirmed]</strong></li>
+        <li data-it="&lt;strong&gt;&lt;code&gt;update_status.php?rand=&lt;/code&gt;.&lt;/strong&gt; Nome e struttura sono &lt;em&gt;compatibili&lt;/em&gt; con i kit bancari che usano un pannello con un operatore in diretta per chiedere gli OTP (per esempio V3B, §09). Non ho visto né il codice né il pannello. &lt;strong&gt;[Possibile]&lt;/strong&gt;"
+          data-en="&lt;strong&gt;&lt;code&gt;update_status.php?rand=&lt;/code&gt;.&lt;/strong&gt; Name and structure are &lt;em&gt;compatible&lt;/em&gt; with banking kits that use a live operator panel to request OTPs (e.g. V3B, §09). I have seen neither code nor panel. &lt;strong&gt;[Possible]&lt;/strong&gt;"><strong><code>update_status.php?rand=</code>.</strong> Name and structure are <em>compatible</em> with banking kits that use a live operator panel to request OTPs (e.g. V3B, §09). I have seen neither code nor panel. <strong>[Possible]</strong></li>
+        <li data-it="&lt;strong&gt;Nomi.&lt;/strong&gt; Esistono sia &lt;code&gt;inde.php&lt;/code&gt; sia &lt;code&gt;inde1.php&lt;/code&gt;: i nomi sono probabilmente voluti, e quindi sono un piccolo appiglio per le ricerche."
+          data-en="&lt;strong&gt;Naming.&lt;/strong&gt; Both &lt;code&gt;inde.php&lt;/code&gt; and &lt;code&gt;inde1.php&lt;/code&gt; exist, so the names are probably deliberate, which makes them a small pivot."><strong>Naming.</strong> Both <code>inde.php</code> and <code>inde1.php</code> exist, so the names are probably deliberate, which makes them a small pivot.</li>
+      </ul>
+      <figure class="gif-wrap" style="max-width:380px">
+        <img src="https://media.tenor.com/Rv-IfOOXPSIAAAAC/you-shall-not-pass-lotr.gif" alt="Gandalf on the bridge of Khazad-dûm: &quot;You shall not pass&quot; — The Lord of the Rings" data-it="Gandalf sul ponte di Khazad-dûm: &quot;Non puoi passare&quot; — Il Signore degli Anelli" data-en="Gandalf on the bridge of Khazad-dûm: &quot;You shall not pass&quot; — The Lord of the Rings" loading="lazy" referrerpolicy="no-referrer" width="498" height="206"/>
+        <figcaption data-it="// inde1.php con ogni scanner di internet, compresi quelli che hanno fatto tutto giusto"
+          data-en="// inde1.php, to every scanner on the internet, including the ones that did everything right">// inde1.php, to every scanner on the internet, including the ones that did everything right</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2 data-it="04 — Il token. Un link che si porta dietro l'IP di chi clicca." data-en="04 — The token. A link that carries the clicker's IP.">04 — The token. A link that carries the clicker's IP.</h2>
+      <p data-it="L'unico token che ho osservato (il mio) si decodifica in tre campi concatenati &lt;strong&gt;senza separatori&lt;/strong&gt;:"
+        data-en="The one token I observed (mine) decodes to three fields concatenated &lt;strong&gt;without separators&lt;/strong&gt;:">The one token I observed (mine) decodes to three fields concatenated <strong>without separators</strong>:</p>
+      <div class="code-block"><pre>base64( User-Agent ‖ IP ‖ year:month:weekday )</pre></div>
+      <p data-it="Esempio &lt;strong&gt;sintetico&lt;/strong&gt; (valori inventati, IP di documentazione RFC 5737):"
+        data-en="&lt;strong&gt;Synthetic&lt;/strong&gt; example (invented values, RFC 5737 documentation IP):"><strong>Synthetic</strong> example (invented values, RFC 5737 documentation IP):</p>
+      <div class="code-block"><pre>token  = TW96aWxsYS81LjAgKEV4YW1wbGUpIENocm9tZS8xMjAuMC4wLjAxOTIuMC4yLjEwMjAyNjpOb3Y6VGh1
+decode → "Mozilla/5.0 (Example) Chrome/120.0.0.0" + "192.0.2.10" + "2026:Nov:Thu"</pre></div>
+      <p data-it="Senza separatori la stringa non si divide in modo univoco: ho potuto separare i campi perché conoscevo il mio User-Agent e il mio IP. Nel campo della data manca il giorno del mese. &lt;strong&gt;[Visto dall'autore, un token]&lt;/strong&gt; Probabilmente lega la sessione a un dispositivo e permette all'operatore di seguire i visitatori; non l'ho verificato, perché verificarlo vorrebbe dire riaprire apposta il link da un altro IP. &lt;strong&gt;[Possibile]&lt;/strong&gt;"
+        data-en="Without separators the string does not split unambiguously: I could separate the fields because I knew my own User-Agent and IP. There is no day of the month in the date field. &lt;strong&gt;[Author-observed, one token]&lt;/strong&gt; It likely binds a session to a device and lets the operator track visitors; I did not test it, since testing would mean reopening the link from another IP on purpose. &lt;strong&gt;[Possible]&lt;/strong&gt;">Without separators the string does not split unambiguously: I could separate the fields because I knew my own User-Agent and IP. There is no day of the month in the date field. <strong>[Author-observed, one token]</strong> It likely binds a session to a device and lets the operator track visitors; I did not test it, since testing would mean reopening the link from another IP on purpose. <strong>[Possible]</strong></p>
+      <div class="callout-red">
+        <div class="callout-label" data-it="PER GLI ANALISTI" data-en="FOR ANALYSTS">FOR ANALYSTS</div>
+        <p data-it="Un token vero contiene l'IP di chi ha cliccato, e il base64 non è un oscuramento. Non pubblicatelo e non riusatelo: direste all'operatore che quel link è sotto osservazione."
+          data-en="A real token contains the IP of whoever clicked, and base64 is not redaction. Do not publish or replay it: you would be telling the operator the link is being watched.">A real token contains the IP of whoever clicked, and base64 is not redaction. Do not publish or replay it: you would be telling the operator the link is being watched.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2 data-it="05 — L'infrastruttura. Un dominio di terzi, verosimilmente compromesso." data-en="05 — The infrastructure. A third-party domain, likely compromised.">05 — The infrastructure. A third-party domain, likely compromised.</h2>
+      <p data-it="&lt;strong&gt;Dominio:&lt;/strong&gt; &lt;code&gt;aopeinture[.]fr&lt;/code&gt;, registrato il 27/03/2025 (RDAP) tramite Openprovider, intestatario dietro un servizio di privacy. Il &lt;code&gt;www&lt;/code&gt; serve un sito Webador francese intitolato &quot;AOPEINTURE&quot;."
+        data-en="&lt;strong&gt;Domain:&lt;/strong&gt; &lt;code&gt;aopeinture[.]fr&lt;/code&gt;, registered 27 Mar 2025 (RDAP) via Openprovider, registrant behind a privacy proxy. &lt;code&gt;www&lt;/code&gt; serves a French Webador site titled &quot;AOPEINTURE&quot;."><strong>Domain:</strong> <code>aopeinture[.]fr</code>, registered 27 Mar 2025 (RDAP) via Openprovider, registrant behind a privacy proxy. <code>www</code> serves a French Webador site titled "AOPEINTURE".</p>
+      <p data-it="Gli indizi vanno in tutte e due le direzioni. A favore della compromissione: il dominio ha 602 giorni e un sito dall'aria vera. Contro: l'intestatario è nascosto, e da agosto 2026 sono comparsi cinque sottodomini, quattro con nomi di brand. &lt;strong&gt;La sua natura non si può determinare del tutto. Lo tratto come verosimilmente compromesso, e niente indica un coinvolgimento del titolare.&lt;/strong&gt; &lt;strong&gt;[Possibile]&lt;/strong&gt;"
+        data-en="The evidence cuts both ways. For compromise: the domain is 602 days old and has a real-looking site. Against: the registrant is hidden, and five subdomains, four of them brand-themed, have appeared since August 2026. &lt;strong&gt;Its nature cannot be fully determined. I treat it as likely compromised, and nothing indicates any involvement of the owner.&lt;/strong&gt; &lt;strong&gt;[Possible]&lt;/strong&gt;">The evidence cuts both ways. For compromise: the domain is 602 days old and has a real-looking site. Against: the registrant is hidden, and five subdomains, four of them brand-themed, have appeared since August 2026. <strong>Its nature cannot be fully determined. I treat it as likely compromised, and nothing indicates any involvement of the owner.</strong> <strong>[Possible]</strong></p>
+      <table>
+        <thead>
+          <tr>
+            <th data-it="Sottodominio" data-en="Subdomain">Subdomain</th>
+            <th data-it="Osservato" data-en="Observed">Observed</th>
+            <th data-it="DNS al 19/11" data-en="DNS on 19 Nov">DNS on 19 Nov</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-it="&lt;code&gt;ww1-bpm-accessoconfirmaziones&lt;/code&gt;" data-en="&lt;code&gt;ww1-bpm-accessoconfirmaziones&lt;/code&gt;"><code>ww1-bpm-accessoconfirmaziones</code></td>
+            <td data-it="il kit: 46.101.5[.]192 (17/11), 134.209.181[.]55 (19–20/11)" data-en="the kit: 46.101.5[.]192 (17 Nov), 134.209.181[.]55 (19–20 Nov)">the kit: 46.101.5[.]192 (17 Nov), 134.209.181[.]55 (19–20 Nov)</td>
+            <td data-it="A 134.209.181.55" data-en="A 134.209.181.55">A 134.209.181.55</td>
+          </tr>
+          <tr>
+            <td data-it="&lt;code&gt;ww-ipkopl&lt;/code&gt;" data-en="&lt;code&gt;ww-ipkopl&lt;/code&gt;"><code>ww-ipkopl</code></td>
+            <td data-it="login di Plesk Obsidian 18.0.81 su 206.189.122[.]56, 25–26/10" data-en="Plesk Obsidian 18.0.81 login on 206.189.122[.]56, 25–26 Oct">Plesk Obsidian 18.0.81 login on 206.189.122[.]56, 25–26 Oct</td>
+            <td data-it="nessun record A" data-en="no A record">no A record</td>
+          </tr>
+          <tr>
+            <td data-it="&lt;code&gt;ww-disneysub&lt;/code&gt;" data-en="&lt;code&gt;ww-disneysub&lt;/code&gt;"><code>ww-disneysub</code></td>
+            <td data-it="contenuti su 143.110.161[.]168, 10/11" data-en="content on 143.110.161[.]168, 10 Nov">content on 143.110.161[.]168, 10 Nov</td>
+            <td data-it="CNAME verso Webador" data-en="CNAME to Webador">CNAME to Webador</td>
+          </tr>
+          <tr>
+            <td data-it="&lt;code&gt;clienti-mediopremier&lt;/code&gt;, &lt;code&gt;ww1-thailandofficepothems&lt;/code&gt;" data-en="&lt;code&gt;clienti-mediopremier&lt;/code&gt;, &lt;code&gt;ww1-thailandofficepothems&lt;/code&gt;"><code>clienti-mediopremier</code>, <code>ww1-thailandofficepothems</code></td>
+            <td data-it="solo certificati CT (agosto 2026)" data-en="CT certificates only (Aug 2026)">CT certificates only (Aug 2026)</td>
+            <td data-it="CNAME verso Webador" data-en="CNAME to Webador">CNAME to Webador</td>
+          </tr>
+        </tbody>
+      </table>
+      <p data-it="I sottodomini con nomi di brand sono nomi, non campagne confermate. &lt;strong&gt;[Possibile]&lt;/strong&gt;"
+        data-en="The brand-themed subdomains are names, not confirmed campaigns. &lt;strong&gt;[Possible]&lt;/strong&gt;">The brand-themed subdomains are names, not confirmed campaigns. <strong>[Possible]</strong></p>
+      <p data-it="&lt;strong&gt;Hosting e tempi.&lt;/strong&gt; Tutti gli IP legati al kit sono di DigitalOcean (AS14061). Secondo i metadati TLS di urlscan (questi certificati non compaiono nel mio export di crt.sh), i certificati Let's Encrypt del sottodominio del kit erano validi dal 17/11 alle 10:28Z e dal 18/11 alle 18:11Z, e l'SCT data il secondo alle 19:10Z. Il kit &lt;strong&gt;ha cambiato droplet a campagna in corso&lt;/strong&gt;: visto l'ultima volta sul vecchio IP il 17/11 alle 15:22Z, nuovo certificato registrato circa 28 ore dopo (18/11, 19:10Z), visto per la prima volta sul nuovo IP il 19/11 alle 13:23Z, mentre i link di tracciamento già puntavano lì. L'emissione del certificato non dimostra quando il nuovo droplet ha cominciato a servire: lo spostamento è avvenuto in quella finestra. &lt;strong&gt;[Probabile]&lt;/strong&gt;"
+        data-en="&lt;strong&gt;Hosting and timing.&lt;/strong&gt; All kit-related IPs belong to DigitalOcean (AS14061). Per urlscan's TLS metadata (these certificates are absent from my crt.sh export), the kit subdomain's Let's Encrypt certificates were valid from 17 Nov 10:28Z and 18 Nov 18:11Z, and the SCT dates the second to 19:10Z. The kit &lt;strong&gt;moved droplets mid-campaign&lt;/strong&gt;: last seen on the old IP on 17 Nov at 15:22Z, a new certificate logged about 28 hours later (18 Nov, 19:10Z), first seen on the new IP on 19 Nov at 13:23Z, while tracking links were already pointing at it. Certificate issuance does not prove when the new droplet started serving: the move happened somewhere in that window. &lt;strong&gt;[Likely]&lt;/strong&gt;"><strong>Hosting and timing.</strong> All kit-related IPs belong to DigitalOcean (AS14061). Per urlscan's TLS metadata (these certificates are absent from my crt.sh export), the kit subdomain's Let's Encrypt certificates were valid from 17 Nov 10:28Z and 18 Nov 18:11Z, and the SCT dates the second to 19:10Z. The kit <strong>moved droplets mid-campaign</strong>: last seen on the old IP on 17 Nov at 15:22Z, a new certificate logged about 28 hours later (18 Nov, 19:10Z), first seen on the new IP on 19 Nov at 13:23Z, while tracking links were already pointing at it. Certificate issuance does not prove when the new droplet started serving: the move happened somewhere in that window. <strong>[Likely]</strong></p>
+    </section>
+
+    <section>
+      <h2 data-it="06 — Rilevamento e ricerca" data-en="06 — Detection and hunting">06 — Detection and hunting</h2>
+      <div class="callout-green">
+        <div class="callout-label" data-it="COSA FARE LUNEDÌ" data-en="WHAT TO DO ON MONDAY">WHAT TO DO ON MONDAY</div>
+        <p data-it="&lt;strong&gt;Bloccare&lt;/strong&gt; l'FQDN del kit e i due IP di DigitalOcean, come voci temporanee (dopo un takedown vengono riassegnati). &lt;strong&gt;Ricercare a ritroso&lt;/strong&gt; nella posta dal 17 al 20/11 l'oggetto, i link &lt;code&gt;/ls/click?upn=&lt;/code&gt; e i nomi di banche su mittenti non bancari. &lt;strong&gt;Cercare nei log del proxy&lt;/strong&gt; &lt;code&gt;dinace.alwaysdata[.]net/.git/iky/&lt;/code&gt; e &lt;code&gt;nzm-v3s&lt;/code&gt;: chi li ha raggiunti va trattato come esposto (cambio credenziali, avviso alla banca). &lt;strong&gt;Aggiungere il monitoraggio CT&lt;/strong&gt; per le parole chiave del proprio brand. &lt;strong&gt;Non bloccare&lt;/strong&gt; i servizi legittimi elencati nel §07."
+          data-en="&lt;strong&gt;Block&lt;/strong&gt; the kit FQDN and the two DigitalOcean IPs, as temporary entries (they get reassigned after a takedown). &lt;strong&gt;Retro-hunt&lt;/strong&gt; 17–20 Nov mail for the subject, for &lt;code&gt;/ls/click?upn=&lt;/code&gt; links and for bank display names on non-bank senders. &lt;strong&gt;Search proxy logs&lt;/strong&gt; for &lt;code&gt;dinace.alwaysdata[.]net/.git/iky/&lt;/code&gt; and &lt;code&gt;nzm-v3s&lt;/code&gt;: whoever reached them should be treated as exposed (credential reset, warn the bank). &lt;strong&gt;Add CT monitoring&lt;/strong&gt; for your brand keywords. &lt;strong&gt;Do not block&lt;/strong&gt; the legitimate services listed in §07."><strong>Block</strong> the kit FQDN and the two DigitalOcean IPs, as temporary entries (they get reassigned after a takedown). <strong>Retro-hunt</strong> 17–20 Nov mail for the subject, for <code>/ls/click?upn=</code> links and for bank display names on non-bank senders. <strong>Search proxy logs</strong> for <code>dinace.alwaysdata[.]net/.git/iky/</code> and <code>nzm-v3s</code>: whoever reached them should be treated as exposed (credential reset, warn the bank). <strong>Add CT monitoring</strong> for your brand keywords. <strong>Do not block</strong> the legitimate services listed in §07.</p>
+      </div>
+      <p data-it="&lt;strong&gt;Ricerche su urlscan.io.&lt;/strong&gt; Funzionano anche senza account. Conteggi al 20/11/2026. Interrogano l'indice di urlscan: &lt;strong&gt;non visitate gli URL&lt;/strong&gt;, e alcuni risultati contengono gli identificativi di tracciamento di altri destinatari, quindi non ripubblicateli."
+        data-en="&lt;strong&gt;urlscan.io searches.&lt;/strong&gt; These work for anonymous users. Counts from 20 Nov 2026. They search urlscan's index: &lt;strong&gt;do not visit the URLs&lt;/strong&gt;, and some results contain other recipients' tracking identifiers, so do not republish them."><strong>urlscan.io searches.</strong> These work for anonymous users. Counts from 20 Nov 2026. They search urlscan's index: <strong>do not visit the URLs</strong>, and some results contain other recipients' tracking identifiers, so do not republish them.</p>
+      <div class="code-block"><pre>domain:aopeinture.fr                                            // 14 results
+domain:dinace.alwaysdata.net                                    // 18 results
+page.url:"nzm-v3s"                                              // 8 results
+task.apexDomain:brivity.com AND NOT page.apexDomain:brivity.com // 18 results</pre></div>
+      <p data-it="L'ultima query fa emergere anche link di tracciamento di Brivity che il 26–28/10 portavano a &lt;strong&gt;un altro sottodominio di alwaysdata&lt;/strong&gt; (&lt;code&gt;andrei.alwaysdata[.]net/pizza/p/&lt;/code&gt;, 503 agli scanner). Destinazione finale non osservata: forse un'ondata precedente sullo stesso canale. &lt;strong&gt;[Possibile]&lt;/strong&gt;"
+        data-en="The last query also surfaces Brivity tracking links that led, on 26–28 Oct, to &lt;strong&gt;another alwaysdata subdomain&lt;/strong&gt; (&lt;code&gt;andrei.alwaysdata[.]net/pizza/p/&lt;/code&gt;, 503 to scanners). Final destination not observed: possibly an earlier wave through the same channel. &lt;strong&gt;[Possible]&lt;/strong&gt;">The last query also surfaces Brivity tracking links that led, on 26–28 Oct, to <strong>another alwaysdata subdomain</strong> (<code>andrei.alwaysdata[.]net/pizza/p/</code>, 503 to scanners). Final destination not observed: possibly an earlier wave through the same channel. <strong>[Possible]</strong></p>
+      <p data-it="&lt;strong&gt;Certificate Transparency.&lt;/strong&gt; Su crt.sh o sul vostro feed CT, una ricerca per parola chiave del brand trova questo tipo di nomi il giorno stesso in cui il certificato viene emesso: per esempio &lt;code&gt;%bpm%&lt;/code&gt; sui certificati nuovi, poi si escludono i domini della banca. Ci sarà rumore; il valore sta nella tempestività."
+        data-en="&lt;strong&gt;Certificate Transparency.&lt;/strong&gt; On crt.sh or your CT feed, a keyword search for the brand catches this kind of name the day the certificate is issued: e.g. &lt;code&gt;%bpm%&lt;/code&gt; on new certificates, then filter out the bank's own domains. Expect noise; the value is the timing."><strong>Certificate Transparency.</strong> On crt.sh or your CT feed, a keyword search for the brand catches this kind of name the day the certificate is issued: e.g. <code>%bpm%</code> on new certificates, then filter out the bank's own domains. Expect noise; the value is the timing.</p>
+      <p data-it="Lo SHA-256 del corpo del 403 da 194 byte (&lt;code&gt;afca372f…cc8e&lt;/code&gt;) &lt;strong&gt;non è specifico di questa campagna&lt;/strong&gt;: lo stesso corpo compare su host di phishing non collegati, uno dei quali raggiunto tramite il click-tracking di un altro CRM. Usatelo per fare pivot, non per bloccare. &lt;strong&gt;[Possibile: componente di cloaking condiviso]&lt;/strong&gt;"
+        data-en="The SHA-256 of the 194-byte 403 body (&lt;code&gt;afca372f…cc8e&lt;/code&gt;) is &lt;strong&gt;not campaign-specific&lt;/strong&gt;: the same body appears on unrelated phishing hosts, including one reached through another CRM's click-tracking. Use it to pivot, not to block. &lt;strong&gt;[Possible: shared cloaking component]&lt;/strong&gt;">The SHA-256 of the 194-byte 403 body (<code>afca372f…cc8e</code>) is <strong>not campaign-specific</strong>: the same body appears on unrelated phishing hosts, including one reached through another CRM's click-tracking. Use it to pivot, not to block. <strong>[Possible: shared cloaking component]</strong></p>
+      <p data-it="&lt;strong&gt;Gateway di posta — Sigma (non testata; adattate i campi al vostro gateway).&lt;/strong&gt; Il segnale più forte di questa mail non è il nome della banca ma il disallineamento fra un dominio bancario nel &lt;code&gt;Reply-To&lt;/code&gt; e un &lt;code&gt;From&lt;/code&gt; non bancario. Adattate gli elenchi di domini alle banche che proteggete. (Il &lt;code&gt;To:&lt;/code&gt; di copertura merita un controllo a mano, vedi §01, ma i gateway raramente lo registrano separato dal destinatario reale.)"
+        data-en="&lt;strong&gt;Email gateway — Sigma (untested; map fields to your gateway).&lt;/strong&gt; The strongest signal in this email is not the brand name but the mismatch between a bank's domain in &lt;code&gt;Reply-To&lt;/code&gt; and a non-bank &lt;code&gt;From&lt;/code&gt;. Adapt the domain lists to the banks you protect. (The decoy &lt;code&gt;To:&lt;/code&gt; is worth a check by hand, see §01, but gateways rarely log it apart from the real recipient.)"><strong>Email gateway — Sigma (untested; map fields to your gateway).</strong> The strongest signal in this email is not the brand name but the mismatch between a bank's domain in <code>Reply-To</code> and a non-bank <code>From</code>. Adapt the domain lists to the banks you protect. (The decoy <code>To:</code> is worth a check by hand, see §01, but gateways rarely log it apart from the real recipient.)</p>
+      <div class="code-block"><pre>title: Bank-branded email from a non-bank sending domain (SaaS/ESP abuse)
+id: 834c873f-602f-4438-a486-3050415c4afe
+status: experimental   # untested
+description: Display name or reply path points to a bank, the authenticated sender is not the bank; optional Cyrillic homoglyphs in body or subject
+logsource: {category: email}
+detection:
+  bank_name:  {sender_display_name|contains: ['Banco BPM', 'BPM']}
+  bank_reply: {reply_to|endswith: ['@bpm.it', '.bpm.it', '@bancobpm.it', '.bancobpm.it']}
+  bank_sender:
+    - sender_domain: ['bpm.it', 'bancobpm.it']
+    - sender_domain|endswith: ['.bpm.it', '.bancobpm.it']
+  tracking:   {url|contains: '/ls/click?upn='}
+  cyrillic:
+    - body|re: '[Ѐ-ӿ]'
+    - subject|re: '[Ѐ-ӿ]'
+  condition: (bank_name or bank_reply) and (tracking or cyrillic) and not bank_sender
+level: medium
+tags: [attack.initial-access, attack.t1566.002, attack.reconnaissance, attack.t1598.003]</pre></div>
+      <p data-it="&lt;strong&gt;Microsoft Defender for Office 365 — KQL (non testata), un'approssimazione più stretta:&lt;/strong&gt;"
+        data-en="&lt;strong&gt;Microsoft Defender for Office 365 — KQL (untested), a narrower approximation:&lt;/strong&gt;"><strong>Microsoft Defender for Office 365 — KQL (untested), a narrower approximation:</strong></p>
+      <div class="code-block"><pre>let BankDomains = dynamic(["bpm.it", "bancobpm.it"]);
+EmailEvents
+| where SenderDisplayName has_any ("Banco BPM", "BPM")
+| where not(SenderFromDomain in~ (BankDomains) or SenderFromDomain endswith ".bpm.it" or SenderFromDomain endswith ".bancobpm.it")
+| join kind=leftouter (EmailUrlInfo | where Url contains "/ls/click?upn=" | distinct NetworkMessageId | extend Tracking = true) on NetworkMessageId
+| where Tracking == true or Subject matches regex @"[\x{0400}-\x{04FF}]"</pre></div>
+      <p data-it="Cosa perde la KQL rispetto alla regola Sigma: non ha il ramo sul &lt;code&gt;Reply-To&lt;/code&gt; (serve un gateway che registri quell'intestazione), quindi richiede il nome di una banca nel mittente; e non legge il corpo, quindi il controllo sul cirillico vale solo per l'oggetto. Su questo campione scatta grazie al link di tracciamento."
+        data-en="What the KQL misses compared with the Sigma rule: no &lt;code&gt;Reply-To&lt;/code&gt; branch (that needs a gateway that logs the header), so a bank display name is required; and no body, so the Cyrillic check runs on the subject only. On this sample it fires through the tracking link.">What the KQL misses compared with the Sigma rule: no <code>Reply-To</code> branch (that needs a gateway that logs the header), so a bank display name is required; and no body, so the Cyrillic check runs on the subject only. On this sample it fires through the tracking link.</p>
+      <p data-it="&lt;strong&gt;Rete.&lt;/strong&gt; Redirect 30x serviti da percorsi &lt;code&gt;/.git/&lt;/code&gt; su hosting condiviso. Rari nel traffico legittimo; validateli sui vostri log prima di farne un allarme."
+        data-en="&lt;strong&gt;Network.&lt;/strong&gt; 30x redirects served from &lt;code&gt;/.git/&lt;/code&gt; paths on shared hosting. Rare in legitimate traffic; validate on your own logs before alerting."><strong>Network.</strong> 30x redirects served from <code>/.git/</code> paths on shared hosting. Rare in legitimate traffic; validate on your own logs before alerting.</p>
+      <h3 data-it="MITRE ATT&amp;amp;CK" data-en="MITRE ATT&amp;amp;CK">MITRE ATT&amp;CK</h3>
+      <p class="table-hint" data-it="Scorri la tabella di lato per vedere tutte e 4 le colonne →" data-en="Swipe the table sideways to see all 4 columns →">Swipe the table sideways to see all 4 columns →</p>
+      <table>
+        <thead>
+          <tr>
+            <th data-it="ID" data-en="ID">ID</th>
+            <th data-it="Tecnica" data-en="Technique">Technique</th>
+            <th data-it="Dove" data-en="Where">Where</th>
+            <th data-it="Confidenza" data-en="Confidence">Confidence</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-it="T1598.003" data-en="T1598.003">T1598.003</td>
+            <td data-it="Phishing for Information: Spearphishing Link" data-en="Phishing for Information: Spearphishing Link">Phishing for Information: Spearphishing Link</td>
+            <td data-it="phishing di credenziali" data-en="credential phish">credential phish</td>
+            <td data-it="Confermato: esca; Visto dall'autore: pagina di login" data-en="Confirmed: lure; Author-observed: login page">Confirmed: lure; Author-observed: login page</td>
+          </tr>
+          <tr>
+            <td data-it="T1566.002" data-en="T1566.002">T1566.002</td>
+            <td data-it="Phishing: Spearphishing Link" data-en="Phishing: Spearphishing Link">Phishing: Spearphishing Link</td>
+            <td data-it="stessa mail" data-en="same email">same email</td>
+            <td data-it="Confermato" data-en="Confirmed">Confirmed</td>
+          </tr>
+          <tr>
+            <td data-it="T1684.001" data-en="T1684.001">T1684.001</td>
+            <td data-it="Social Engineering: Impersonation (prima T1656, ora reindirizzata)" data-en="Social Engineering: Impersonation (formerly T1656, now redirected)">Social Engineering: Impersonation (formerly T1656, now redirected)</td>
+            <td data-it="nome visualizzato, omoglifi" data-en="display name, homoglyphs">display name, homoglyphs</td>
+            <td data-it="Confermato" data-en="Confirmed">Confirmed</td>
+          </tr>
+          <tr>
+            <td data-it="T1608.005" data-en="T1608.005">T1608.005</td>
+            <td data-it="Stage Capabilities: Link Target" data-en="Stage Capabilities: Link Target">Stage Capabilities: Link Target</td>
+            <td data-it="catena di redirect" data-en="redirect chain">redirect chain</td>
+            <td data-it="Confermato" data-en="Confirmed">Confirmed</td>
+          </tr>
+          <tr>
+            <td data-it="T1586.003 / T1585.003" data-en="T1586.003 / T1585.003">T1586.003 / T1585.003</td>
+            <td data-it="Compromise / Establish Accounts: Cloud Accounts" data-en="Compromise / Establish Accounts: Cloud Accounts">Compromise / Establish Accounts: Cloud Accounts</td>
+            <td data-it="account Brivity; &lt;em&gt;quale delle due non si sa&lt;/em&gt;" data-en="Brivity account; &lt;em&gt;which one is undetermined&lt;/em&gt;">Brivity account; <em>which one is undetermined</em></td>
+            <td data-it="Possibile" data-en="Possible">Possible</td>
+          </tr>
+          <tr>
+            <td data-it="T1584.001" data-en="T1584.001">T1584.001</td>
+            <td data-it="Compromise Infrastructure: Domains (incl. domain shadowing)" data-en="Compromise Infrastructure: Domains (incl. domain shadowing)">Compromise Infrastructure: Domains (incl. domain shadowing)</td>
+            <td data-it="aopeinture.fr" data-en="aopeinture.fr">aopeinture.fr</td>
+            <td data-it="Possibile" data-en="Possible">Possible</td>
+          </tr>
+          <tr>
+            <td data-it="T1583.003" data-en="T1583.003">T1583.003</td>
+            <td data-it="Acquire Infrastructure: Virtual Private Server" data-en="Acquire Infrastructure: Virtual Private Server">Acquire Infrastructure: Virtual Private Server</td>
+            <td data-it="DigitalOcean" data-en="DigitalOcean">DigitalOcean</td>
+            <td data-it="Probabile" data-en="Likely">Likely</td>
+          </tr>
+          <tr>
+            <td data-it="T1111" data-en="T1111">T1111</td>
+            <td data-it="Multi-Factor Authentication Interception" data-en="Multi-Factor Authentication Interception">Multi-Factor Authentication Interception</td>
+            <td data-it="&lt;code&gt;update_status.php&lt;/code&gt;" data-en="&lt;code&gt;update_status.php&lt;/code&gt;"><code>update_status.php</code></td>
+            <td data-it="Possibile" data-en="Possible">Possible</td>
+          </tr>
+        </tbody>
+      </table>
+      <p data-it="&lt;em&gt;ID verificati su attack.mitre.org il 20/11/2026.&lt;/em&gt;"
+        data-en="&lt;em&gt;IDs checked on attack.mitre.org, 20 Nov 2026.&lt;/em&gt;"><em>IDs checked on attack.mitre.org, 20 Nov 2026.</em></p>
+    </section>
+
+    <section>
+      <h2 data-it="07 — IoC" data-en="07 — IoCs">07 — IoCs</h2>
+      <p data-it="CSV completo con prima/ultima osservazione, confidenza e azione: &lt;a href=&quot;iocs-anatomy-2.csv&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;iocs-anatomy-2.csv&lt;/a&gt;. Il CSV &lt;strong&gt;non è defangato, per poterlo importare&lt;/strong&gt; (niente &lt;code&gt;[.]&lt;/code&gt;): non cliccatelo, importatelo."
+        data-en="Full CSV with first/last seen, confidence and action: &lt;a href=&quot;iocs-anatomy-2.csv&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;iocs-anatomy-2.csv&lt;/a&gt;. The CSV is &lt;strong&gt;fanged for ingestion&lt;/strong&gt; (no &lt;code&gt;[.]&lt;/code&gt;): don't click it, import it.">Full CSV with first/last seen, confidence and action: <a href="iocs-anatomy-2.csv" target="_blank" rel="noopener noreferrer">iocs-anatomy-2.csv</a>. The CSV is <strong>fanged for ingestion</strong> (no <code>[.]</code>): don't click it, import it.</p>
+      <div class="code-block"><pre><span class="comment">// Kit (block; IPs temporary: reassigned after takedown)</span>
+ww1-bpm-accessoconfirmaziones.aopeinture[.]fr
+hxxps://ww1-bpm-accessoconfirmaziones.aopeinture[.]fr/nzm-v3s/
+134.209.181[.]55      // kit, 19-20 Nov
+46.101.5[.]192        // kit, 17 Nov
+
+<span class="comment">// Redirector (block by URL, not by domain)</span>
+hxxps://dinace.alwaysdata[.]net/.git/iky/
+
+<span class="comment">// Context (low confidence)</span>
+143.110.161[.]168     // ww-disneysub, 10 Nov
+206.189.122[.]56      // ww-ipkopl Plesk, 25-26 Oct
+hxxps://andrei.alwaysdata[.]net/pizza/p/   // Oct, Possible earlier wave
+
+<span class="comment">// Delivery: DETECTION ONLY, do not block by domain (legitimate services, abused)</span>
+messages@brivity[.]com
+content.brivity[.]com/ls/click
+email.recruiteze[.]com/ls/click
+Subject: "Agisca Ora per Evitare la Sospensione dei Suoi Servizi Online"</pre></div>
+      <p data-it="Non bloccate l'infrastruttura condivisa: gli IP condivisi di alwaysdata, CloudFront, app.brivity.com, gli IP di uscita di SendGrid o l'IP di Webador che serve il sito legittimo."
+        data-en="Do not block shared infrastructure: alwaysdata shared IPs, CloudFront, app.brivity.com, SendGrid outbound IPs, or the Webador IP serving the legitimate site.">Do not block shared infrastructure: alwaysdata shared IPs, CloudFront, app.brivity.com, SendGrid outbound IPs, or the Webador IP serving the legitimate site.</p>
+    </section>
+
+    <section>
+      <h2 data-it="08 — Cronologia delle segnalazioni" data-en="08 — Disclosure timeline">08 — Disclosure timeline</h2>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-date" data-it="19/11/2026 · 13:17 UTC" data-en="19 Nov 2026 · 13:17 UTC">19 Nov 2026 · 13:17 UTC</div>
+          <div class="tl-text" data-it="Arriva la mail. Clicco il link dal mio dispositivo, come farebbe qualunque destinatario, e da lì in poi raccolgo solo dati passivi."
+            data-en="The email arrives. I click the link from my own device, as any recipient would, and from then on collect only passive data.">The email arrives. I click the link from my own device, as any recipient would, and from then on collect only passive data.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date" data-it="19/11/2026" data-en="19 Nov 2026">19 Nov 2026</div>
+          <div class="tl-text" data-it="Segnalazione a CERT-AGID, CSIRT Italia, DigitalOcean (abuse) e Openprovider/registrar.eu."
+            data-en="Reported to CERT-AGID, CSIRT Italia, DigitalOcean (abuse) and Openprovider/registrar.eu.">Reported to CERT-AGID, CSIRT Italia, DigitalOcean (abuse) and Openprovider/registrar.eu.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date" data-it="21/11/2026" data-en="21 Nov 2026">21 Nov 2026</div>
+          <div class="tl-text" data-it="Il mio link, riaperto da una sandbox, via Tor e da rete mobile, si ferma al redirector di alwaysdata con un 403."
+            data-en="My link, reopened from a sandbox, over Tor and from mobile data, stops at the alwaysdata redirector with a 403.">My link, reopened from a sandbox, over Tor and from mobile data, stops at the alwaysdata redirector with a 403.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date" data-it="30/11/2026 · mattina" data-en="30 Nov 2026 · morning">30 Nov 2026 · morning</div>
+          <div class="tl-text" data-it="Controllo DNS passivo: il nome del kit, e anche &lt;code&gt;www.aopeinture[.]fr&lt;/code&gt;, non risolvono più su DigitalOcean ma su 185.53.179[.]136, in una rete tedesca (netname RIPE DC-Germany). Il nome del kit non porta più al vecchio server; se quel server risponda ancora al suo IP non è stato verificato. Chi abbia cambiato i record (registrar, titolare o provider) da fuori non si vede. &lt;strong&gt;[Confermato: DNS; Possibile: causa]&lt;/strong&gt; Non bloccate quell'IP: non è infrastruttura del kit."
+            data-en="Passive DNS check: the kit's hostname, and &lt;code&gt;www.aopeinture[.]fr&lt;/code&gt; too, no longer resolve to DigitalOcean but to 185.53.179[.]136, in a German network (RIPE netname DC-Germany). The kit's name no longer leads to its old server; whether that server still answers at its IP was not checked. Who changed the records (registrar, owner or hosting provider) is not observable from outside. &lt;strong&gt;[Confirmed: DNS; Possible: cause]&lt;/strong&gt; Do not block that IP: it is not the kit's infrastructure.">Passive DNS check: the kit's hostname, and <code>www.aopeinture[.]fr</code> too, no longer resolve to DigitalOcean but to 185.53.179[.]136, in a German network (RIPE netname DC-Germany). The kit's name no longer leads to its old server; whether that server still answers at its IP was not checked. Who changed the records (registrar, owner or hosting provider) is not observable from outside. <strong>[Confirmed: DNS; Possible: cause]</strong> Do not block that IP: it is not the kit's infrastructure.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date" data-it="30/11/2026" data-en="30 Nov 2026">30 Nov 2026</div>
+          <div class="tl-text" data-it="Pubblicazione di questo articolo."
+            data-en="Publication of this write-up.">Publication of this write-up.</div>
+        </div>
+      </div>
+      <p data-it="Al 20/11 alle 16:22 UTC il sottodominio del kit risolveva ancora su 134.209.181.55, e così anche il 21/11. Il verdetto complessivo di urlscan in quel momento era &quot;non malevolo&quot; (lo segnalava solo il suo motore ML, 64/100) e Google Safe Browsing non lo classificava. Un giorno dopo le segnalazioni, insomma, i verdetti predefiniti dicevano ancora &quot;tutto a posto&quot;."
+        data-en="As of 20 Nov, 16:22 UTC, the kit subdomain still resolved to 134.209.181.55, and it still did on 21 Nov. urlscan's overall verdict at that time was &quot;not malicious&quot; (only its ML engine flagged it, 64/100) and Google Safe Browsing had no classification. A day after the reports, in other words, the default verdicts still said &quot;fine&quot;.">As of 20 Nov, 16:22 UTC, the kit subdomain still resolved to 134.209.181.55, and it still did on 21 Nov. urlscan's overall verdict at that time was "not malicious" (only its ML engine flagged it, 64/100) and Google Safe Browsing had no classification. A day after the reports, in other words, the default verdicts still said "fine".</p>
+    </section>
+
+    <section>
+      <h2 data-it="09 — Cosa si sapeva già (lavori correlati)" data-en="09 — What was already known (related work)">09 — What was already known (related work)</h2>
+      <p data-it="Sono &lt;strong&gt;precedenti per le stesse tecniche, non la stessa campagna:&lt;/strong&gt;"
+        data-en="These are &lt;strong&gt;precedents for the same techniques, not the same campaign:&lt;/strong&gt;">These are <strong>precedents for the same techniques, not the same campaign:</strong></p>
+      <ul>
+        <li data-it="Resecurity, &lt;a href=&quot;https://www.resecurity.com/blog/article/cybercriminals-attack-banking-customers-in-eu-with-v3b-phishing-kit&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;&lt;em&gt;V3B phishing kit&lt;/em&gt;&lt;/a&gt; (giugno 2024): kit bancario europeo che copre anche Banco BPM, con il pannello operatore uPanel e la chat in diretta per gli OTP."
+          data-en="Resecurity, &lt;a href=&quot;https://www.resecurity.com/blog/article/cybercriminals-attack-banking-customers-in-eu-with-v3b-phishing-kit&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;&lt;em&gt;V3B phishing kit&lt;/em&gt;&lt;/a&gt; (Jun 2024): EU banking kit that covers Banco BPM, with the uPanel operator panel and live chat for OTPs.">Resecurity, <a href="https://www.resecurity.com/blog/article/cybercriminals-attack-banking-customers-in-eu-with-v3b-phishing-kit" target="_blank" rel="noopener noreferrer"><em>V3B phishing kit</em></a> (Jun 2024): EU banking kit that covers Banco BPM, with the uPanel operator panel and live chat for OTPs.</li>
+        <li data-it="NVISO, &lt;a href=&quot;https://blog.nviso.eu/2025/08/12/shedding-light-on-poisonseeds-phishing-kit/&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;&lt;em&gt;PoisonSeed's Phishing Kit&lt;/em&gt;&lt;/a&gt; (agosto 2025): link di tracciamento di SendGrid che reindirizzano al kit."
+          data-en="NVISO, &lt;a href=&quot;https://blog.nviso.eu/2025/08/12/shedding-light-on-poisonseeds-phishing-kit/&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;&lt;em&gt;PoisonSeed's Phishing Kit&lt;/em&gt;&lt;/a&gt; (Aug 2025): SendGrid tracking links redirecting to the kit.">NVISO, <a href="https://blog.nviso.eu/2025/08/12/shedding-light-on-poisonseeds-phishing-kit/" target="_blank" rel="noopener noreferrer"><em>PoisonSeed's Phishing Kit</em></a> (Aug 2025): SendGrid tracking links redirecting to the kit.</li>
+        <li data-it="Silent Push, &lt;a href=&quot;https://www.silentpush.com/blog/poisonseed/&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;&lt;em&gt;PoisonSeed targets CRM and bulk email providers&lt;/em&gt;&lt;/a&gt; (aprile 2025): account di CRM e di invio massivo rubati con il phishing e poi usati per spedire."
+          data-en="Silent Push, &lt;a href=&quot;https://www.silentpush.com/blog/poisonseed/&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;&lt;em&gt;PoisonSeed targets CRM and bulk email providers&lt;/em&gt;&lt;/a&gt; (Apr 2025): CRM and bulk-email accounts phished, then used to send.">Silent Push, <a href="https://www.silentpush.com/blog/poisonseed/" target="_blank" rel="noopener noreferrer"><em>PoisonSeed targets CRM and bulk email providers</em></a> (Apr 2025): CRM and bulk-email accounts phished, then used to send.</li>
+        <li data-it="Unit 42, &lt;a href=&quot;https://unit42.paloaltonetworks.com/european-phishing-campaign/&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;&lt;em&gt;Phishing campaign targeting European companies&lt;/em&gt;&lt;/a&gt; (dicembre 2024): moduli di HubSpot Free Form Builder abusati come primo stadio."
+          data-en="Unit 42, &lt;a href=&quot;https://unit42.paloaltonetworks.com/european-phishing-campaign/&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;&lt;em&gt;Phishing campaign targeting European companies&lt;/em&gt;&lt;/a&gt; (Dec 2024): abused HubSpot Free Form Builder forms as the first stage.">Unit 42, <a href="https://unit42.paloaltonetworks.com/european-phishing-campaign/" target="_blank" rel="noopener noreferrer"><em>Phishing campaign targeting European companies</em></a> (Dec 2024): abused HubSpot Free Form Builder forms as the first stage.</li>
+        <li data-it="Gen Digital, &lt;a href=&quot;https://www.gendigital.com/blog/insights/research/the-phishing-link-that-died-on-purpose&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;&lt;em&gt;The phishing link that died on purpose&lt;/em&gt;&lt;/a&gt; (agosto 2026): Mailer-Go, con un token unico per destinatario."
+          data-en="Gen Digital, &lt;a href=&quot;https://www.gendigital.com/blog/insights/research/the-phishing-link-that-died-on-purpose&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;&lt;em&gt;The phishing link that died on purpose&lt;/em&gt;&lt;/a&gt; (Aug 2026): Mailer-Go, with a unique token per recipient.">Gen Digital, <a href="https://www.gendigital.com/blog/insights/research/the-phishing-link-that-died-on-purpose" target="_blank" rel="noopener noreferrer"><em>The phishing link that died on purpose</em></a> (Aug 2026): Mailer-Go, with a unique token per recipient.</li>
+      </ul>
+      <p data-it="Il percorso &lt;code&gt;nzm-v3s&lt;/code&gt; ricorda &quot;V3B&quot;, ma &lt;strong&gt;non ho prove per attribuire il kit a quella famiglia.&lt;/strong&gt; Cosa aggiunge questo caso:"
+        data-en="The path &lt;code&gt;nzm-v3s&lt;/code&gt; resembles &quot;V3B&quot;, but &lt;strong&gt;I have no evidence to attribute the kit to that family.&lt;/strong&gt; What this case adds:">The path <code>nzm-v3s</code> resembles "V3B", but <strong>I have no evidence to attribute the kit to that family.</strong> What this case adds:</p>
+      <ul>
+        <li data-it="il primo resoconto pubblico che collega questi indicatori in un'unica catena, dalla mail al kit;"
+          data-en="the first public write-up linking these indicators into one chain, from the email to the kit;">the first public write-up linking these indicators into one chain, from the email to the kit;</li>
+        <li data-it="le &lt;strong&gt;piattaforme SaaS verticali&lt;/strong&gt; (un CRM immobiliare, un software di recruiting) come canale di consegna;"
+          data-en="&lt;strong&gt;vertical SaaS platforms&lt;/strong&gt; (a real-estate CRM, recruiting software) as the delivery channel;"><strong>vertical SaaS platforms</strong> (a real-estate CRM, recruiting software) as the delivery channel;</li>
+        <li data-it="un redirector in &lt;code&gt;/.git/&lt;/code&gt; su un PaaS;"
+          data-en="a &lt;code&gt;/.git/&lt;/code&gt; redirector on a PaaS;">a <code>/.git/</code> redirector on a PaaS;</li>
+        <li data-it="un dato misurato sul cloaking: &lt;strong&gt;0 scansioni pubbliche su 9 del kit sono arrivate alla pagina di login&lt;/strong&gt;."
+          data-en="a measured cloaking result: &lt;strong&gt;0 of 9 public scans of the kit host reached the login page&lt;/strong&gt;.">a measured cloaking result: <strong>0 of 9 public scans of the kit host reached the login page</strong>.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 data-it="10 — Conclusioni. Ovvero: la spunta verde non è una referenza." data-en="10 — Conclusions. Or: the green tick is not a character reference.">10 — Conclusions. Or: the green tick is not a character reference.</h2>
+      <ul>
+        <li data-it="&lt;strong&gt;Per chi difende.&lt;/strong&gt; SPF, DKIM e DMARC erano tutti superati. L'autenticazione dice &lt;em&gt;chi ha spedito&lt;/em&gt; un messaggio, non &lt;em&gt;per conto di chi&lt;/em&gt;. Date un punteggio al disallineamento fra il brand nel nome visualizzato o nel percorso di risposta e la piattaforma di invio."
+          data-en="&lt;strong&gt;For defenders.&lt;/strong&gt; SPF, DKIM and DMARC all passed. Authentication tells you &lt;em&gt;who sent&lt;/em&gt; a message, not &lt;em&gt;on whose behalf&lt;/em&gt;. Score the mismatch between the brand in the display name or reply path and the sending platform."><strong>For defenders.</strong> SPF, DKIM and DMARC all passed. Authentication tells you <em>who sent</em> a message, not <em>on whose behalf</em>. Score the mismatch between the brand in the display name or reply path and the sending platform.</li>
+        <li data-it="&lt;strong&gt;Per le banche.&lt;/strong&gt; Il vostro brand è stato consegnato da un'infrastruttura che non compare mai in una richiesta di takedown per &quot;il dominio di phishing&quot;. Il monitoraggio del brand deve coprire i log CT, il click-tracking dei SaaS e i passaggi di redirect, non solo i domini sosia."
+          data-en="&lt;strong&gt;For banks.&lt;/strong&gt; Your brand was delivered by infrastructure that never appears in a takedown request for &quot;the phishing domain&quot;. Brand monitoring must cover CT logs, SaaS click-tracking and redirect hops, not only lookalike domains."><strong>For banks.</strong> Your brand was delivered by infrastructure that never appears in a takedown request for "the phishing domain". Brand monitoring must cover CT logs, SaaS click-tracking and redirect hops, not only lookalike domains.</li>
+        <li data-it="&lt;strong&gt;Per i fornitori SaaS.&lt;/strong&gt; Ogni piattaforma che spedisce posta per conto dei clienti può consegnare il phishing di qualcun altro. Il nome di una banca terza nel nome visualizzato, su un CRM verticale, è un rilevamento di abuso economico e molto affidabile."
+          data-en="&lt;strong&gt;For SaaS providers.&lt;/strong&gt; Every platform that sends mail on behalf of customers can deliver someone else's phishing. A third-party bank name in the display name on a vertical CRM is a cheap, high-signal abuse detection."><strong>For SaaS providers.</strong> Every platform that sends mail on behalf of customers can deliver someone else's phishing. A third-party bank name in the display name on a vertical CRM is a cheap, high-signal abuse detection.</li>
+      </ul>
+      <p data-it="Un seguito potrà raccontare il lato dell'invio quando i provider avranno chiuso i loro casi. Seguito garantito, di nuovo (ma non promesso)."
+        data-en="A follow-up may cover the sending side once the providers have closed their cases. Sequel guaranteed, again (but not promised).">A follow-up may cover the sending side once the providers have closed their cases. Sequel guaranteed, again (but not promised).</p>
+    </section>
+
+    <section>
+      <h2 data-it="11 — Metodo, confidenza e limiti" data-en="11 — Method, confidence and limitations">11 — Method, confidence and limitations</h2>
+      <p data-it="&lt;strong&gt;Metodo.&lt;/strong&gt; Ho lavorato sulla mail che ho ricevuto e su fonti passive: DNS, RDAP, Certificate Transparency e scansioni pubbliche di terzi su urlscan.io, citate per data e ora. Il &lt;strong&gt;19/11/2026, fra le 13:17 e le 13:33 UTC, prima di qualunque analisi, ho cliccato il link nella mia copia della mail dal mio dispositivo, come farebbe qualunque destinatario.&lt;/strong&gt; Dopo, la raccolta è stata passiva, con un'eccezione: il &lt;strong&gt;21/11 ho riaperto il mio link&lt;/strong&gt; da una sandbox, via Tor e da un telefono su rete mobile, per provare ad acquisire la pagina di login; tutti e tre i tentativi si sono fermati al redirector (§02). Nessun accesso a pannelli o file non pubblici, nessun dato inserito, nessun download del kit. Gli identificativi dei destinatari sono omessi e l'esempio di token è sintetico."
+        data-en="&lt;strong&gt;Method.&lt;/strong&gt; I worked from the email I received and from passive sources: DNS, RDAP, Certificate Transparency, and public urlscan.io scans by third parties, cited by date and time. On &lt;strong&gt;19 Nov 2026, between 13:17 and 13:33 UTC, before any analysis, I clicked the link in my own copy of the email from my own device, as any recipient would.&lt;/strong&gt; Collection after that was passive, with one exception: on &lt;strong&gt;21 Nov I reopened my own link&lt;/strong&gt; from a sandbox, over Tor and from a phone on mobile data, to try to capture the login page; all three stopped at the redirector (§02). No access to panels or non-public files, no data entered, no kit download. Recipient identifiers are omitted, and the token example is synthetic."><strong>Method.</strong> I worked from the email I received and from passive sources: DNS, RDAP, Certificate Transparency, and public urlscan.io scans by third parties, cited by date and time. On <strong>19 Nov 2026, between 13:17 and 13:33 UTC, before any analysis, I clicked the link in my own copy of the email from my own device, as any recipient would.</strong> Collection after that was passive, with one exception: on <strong>21 Nov I reopened my own link</strong> from a sandbox, over Tor and from a phone on mobile data, to try to capture the login page; all three stopped at the redirector (§02). No access to panels or non-public files, no data entered, no kit download. Recipient identifiers are omitted, and the token example is synthetic.</p>
+      <p data-it="&lt;strong&gt;Confidenza.&lt;/strong&gt; &lt;strong&gt;Confermato&lt;/strong&gt; vuol dire osservato in dati che il lettore può controllare (intestazioni, DNS/RDAP/CT, scansioni urlscan datate). &lt;strong&gt;Visto dall'autore&lt;/strong&gt; vuol dire visto solo da me, senza una traccia pubblica che il lettore possa controllare (n=1). &lt;strong&gt;Probabile&lt;/strong&gt; vuol dire dedotto da più osservazioni coerenti, con l'alternativa meno sostenuta. &lt;strong&gt;Possibile&lt;/strong&gt; vuol dire coerente con i dati, ma con alternative altrettanto plausibili o con una sola osservazione."
+        data-en="&lt;strong&gt;Confidence.&lt;/strong&gt; &lt;strong&gt;Confirmed&lt;/strong&gt; means observed in data the reader can check (headers, DNS/RDAP/CT, dated urlscan scans). &lt;strong&gt;Author-observed&lt;/strong&gt; means seen only by me, with no public record the reader can check (n=1). &lt;strong&gt;Likely&lt;/strong&gt; means inferred from several consistent observations, with the alternative less supported. &lt;strong&gt;Possible&lt;/strong&gt; means consistent with the data, but with equally plausible alternatives or a single observation."><strong>Confidence.</strong> <strong>Confirmed</strong> means observed in data the reader can check (headers, DNS/RDAP/CT, dated urlscan scans). <strong>Author-observed</strong> means seen only by me, with no public record the reader can check (n=1). <strong>Likely</strong> means inferred from several consistent observations, with the alternative less supported. <strong>Possible</strong> means consistent with the data, but with equally plausible alternatives or a single observation.</p>
+      <p data-it="&lt;strong&gt;Limiti.&lt;/strong&gt;"
+        data-en="&lt;strong&gt;Limitations.&lt;/strong&gt;"><strong>Limitations.</strong></p>
+      <ul>
+        <li data-it="Solo vista esterna: niente codice del kit e niente pannello."
+          data-en="External view only: no kit code and no panel.">External view only: no kit code and no panel.</li>
+        <li data-it="La pagina di login e il formato del token poggiano su una sola osservazione, il mio clic del 19/11. &lt;strong&gt;Non è stato acquisito alcuno screenshot della pagina di login&lt;/strong&gt;, e i tentativi del 21/11 di acquisirne uno sono stati bloccati."
+          data-en="The login page and the token format rest on one observation, my click on 19 Nov. &lt;strong&gt;No screenshot of the login page was captured&lt;/strong&gt;, and the 21 Nov attempts to capture one were blocked.">The login page and the token format rest on one observation, my click on 19 Nov. <strong>No screenshot of the login page was captured</strong>, and the 21 Nov attempts to capture one were blocked.</li>
+        <li data-it="La natura del dominio resta indeterminata."
+          data-en="The nature of the domain is undetermined.">The nature of the domain is undetermined.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 data-it="Avvertenze" data-en="Disclaimer">Disclaimer</h2>
+      <p data-it="Solo a scopo informativo e difensivo. Banco BPM, Brivity, Recruiteze, Twilio SendGrid, alwaysdata e DigitalOcean non sono coinvolti né affiliati: i loro servizi risultano verosimilmente usati in modo abusivo da terzi. Quanto al titolare di aopeinture.fr, niente indica un suo coinvolgimento; il dominio risulta verosimilmente abusato. I riferimenti a CERT-AGID e CSIRT Italia registrano solo che le segnalazioni sono state fatte, e non implicano alcuna validazione. TLP:CLEAR. Correzioni: me@paolocostanzo.com."
+        data-en="For information and defence only. Banco BPM, Brivity, Recruiteze, Twilio SendGrid, alwaysdata and DigitalOcean are not involved or affiliated: their services appear to have been abused by third parties. As for the owner of aopeinture.fr, nothing indicates their involvement; the domain appears to have been abused. References to CERT-AGID and CSIRT Italia record only that reports were made, and imply no validation. TLP:CLEAR. Corrections: me@paolocostanzo.com.">For information and defence only. Banco BPM, Brivity, Recruiteze, Twilio SendGrid, alwaysdata and DigitalOcean are not involved or affiliated: their services appear to have been abused by third parties. As for the owner of aopeinture.fr, nothing indicates their involvement; the domain appears to have been abused. References to CERT-AGID and CSIRT Italia record only that reports were made, and imply no validation. TLP:CLEAR. Corrections: me@paolocostanzo.com.</p>
+      <p data-it="Se vi occupate di sicurezza della posta in una banca italiana, o di gestione degli abusi in una piattaforma che spedisce per conto dei clienti, e avete visto questa catena, mi piacerebbe confrontarci: me@paolocostanzo.com."
+        data-en="If you run email security at an Italian bank, or abuse handling at a platform that sends on behalf of customers, and you have seen this chain, I'd like to compare notes: me@paolocostanzo.com.">If you run email security at an Italian bank, or abuse handling at a platform that sends on behalf of customers, and you have seen this chain, I'd like to compare notes: me@paolocostanzo.com.</p>
+      <p data-it="&lt;em&gt;Per la stesura, la traduzione e il controllo incrociato dei dati grezzi sono stati usati assistenti AI. Ho verificato ogni risultato sui dati di origine.&lt;/em&gt;"
+        data-en="&lt;em&gt;AI assistants were used for drafting, translation and cross-checking raw data. I verified every finding against the source data.&lt;/em&gt;"><em>AI assistants were used for drafting, translation and cross-checking raw data. I verified every finding against the source data.</em></p>
+    </section>
+
+    <section>
+      <h2 data-it="Fonti" data-en="Sources">Sources</h2>
+      <ol class="source-list">
+        <li data-it="Scansioni pubbliche di urlscan.io, citate nel testo per data e ora (UTC); quelle con identificativi di altri destinatari non sono linkate"
+          data-en="urlscan.io public scans, cited in the text by date and time (UTC); scans containing other recipients' identifiers are not linked">urlscan.io public scans, cited in the text by date and time (UTC); scans containing other recipients' identifiers are not linked</li>
+        <li data-it="RDAP (AFNIC) per aopeinture.fr e per l'IP di uscita di SendGrid; DNS e Certificate Transparency (crt.sh), consultati il 19–20/11/2026"
+          data-en="RDAP (AFNIC) for aopeinture.fr and for the SendGrid outbound IP; DNS and Certificate Transparency (crt.sh), queried 19–20 Nov 2026">RDAP (AFNIC) for aopeinture.fr and for the SendGrid outbound IP; DNS and Certificate Transparency (crt.sh), queried 19–20 Nov 2026</li>
+        <li data-it="MITRE ATT&amp;amp;CK — &lt;a href=&quot;https://attack.mitre.org/techniques/T1684/001/&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;T1684.001&lt;/a&gt;, &lt;a href=&quot;https://attack.mitre.org/techniques/T1598/003/&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;T1598.003&lt;/a&gt;, &lt;a href=&quot;https://attack.mitre.org/techniques/T1586/003/&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;T1586.003&lt;/a&gt;, &lt;a href=&quot;https://attack.mitre.org/techniques/T1584/001/&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;T1584.001&lt;/a&gt;"
+          data-en="MITRE ATT&amp;amp;CK — &lt;a href=&quot;https://attack.mitre.org/techniques/T1684/001/&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;T1684.001&lt;/a&gt;, &lt;a href=&quot;https://attack.mitre.org/techniques/T1598/003/&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;T1598.003&lt;/a&gt;, &lt;a href=&quot;https://attack.mitre.org/techniques/T1586/003/&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;T1586.003&lt;/a&gt;, &lt;a href=&quot;https://attack.mitre.org/techniques/T1584/001/&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;T1584.001&lt;/a&gt;">MITRE ATT&amp;CK — <a href="https://attack.mitre.org/techniques/T1684/001/" target="_blank" rel="noopener noreferrer">T1684.001</a>, <a href="https://attack.mitre.org/techniques/T1598/003/" target="_blank" rel="noopener noreferrer">T1598.003</a>, <a href="https://attack.mitre.org/techniques/T1586/003/" target="_blank" rel="noopener noreferrer">T1586.003</a>, <a href="https://attack.mitre.org/techniques/T1584/001/" target="_blank" rel="noopener noreferrer">T1584.001</a></li>
+        <li data-it="SigmaHQ, specifica delle regole — &lt;a href=&quot;https://sigmahq.io/docs/basics/rules.html&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;sigmahq.io&lt;/a&gt;"
+          data-en="SigmaHQ, rule specification — &lt;a href=&quot;https://sigmahq.io/docs/basics/rules.html&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;sigmahq.io&lt;/a&gt;">SigmaHQ, rule specification — <a href="https://sigmahq.io/docs/basics/rules.html" target="_blank" rel="noopener noreferrer">sigmahq.io</a></li>
+        <li data-it="Microsoft, tabelle EmailEvents ed EmailUrlInfo (advanced hunting) — &lt;a href=&quot;https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-emailevents-table&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;learn.microsoft.com&lt;/a&gt;"
+          data-en="Microsoft, EmailEvents and EmailUrlInfo tables (advanced hunting) — &lt;a href=&quot;https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-emailevents-table&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;learn.microsoft.com&lt;/a&gt;">Microsoft, EmailEvents and EmailUrlInfo tables (advanced hunting) — <a href="https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-emailevents-table" target="_blank" rel="noopener noreferrer">learn.microsoft.com</a></li>
+        <li data-it="Lavori correlati: Resecurity (V3B), NVISO e Silent Push (PoisonSeed), Unit 42, Gen Digital — link nel §09"
+          data-en="Related work: Resecurity (V3B), NVISO and Silent Push (PoisonSeed), Unit 42, Gen Digital — linked in §09">Related work: Resecurity (V3B), NVISO and Silent Push (PoisonSeed), Unit 42, Gen Digital — linked in §09</li>
+      </ol>
+    </section>
+
+    <aside class="author-box">
+      <span class="ab-label" data-it="// L'autore" data-en="// The author">// The author</span>
+      <div class="ab-name">Paolo Costanzo</div>
+      <div class="ab-role"
+           data-it="AI &amp; Cloud Security consultant · Lecturer, Cybersecurity, AI &amp; Cloud Security @ ITS ICT Piemonte"
+           data-en="AI &amp; Cloud Security consultant · Lecturer, Cybersecurity, AI &amp; Cloud Security @ ITS ICT Piemonte">AI &amp; Cloud Security consultant · Lecturer, Cybersecurity, AI &amp; Cloud Security @ ITS ICT Piemonte</div>
+      <p class="ab-bio"
+         data-it="Consulente di AI &amp; Cloud Security in Italia; insegna Cybersecurity, AI &amp; Cloud Security all'ITS ICT Piemonte. Gli articoli di questa serie dichiarano metodo, limiti e fonti."
+         data-en="AI &amp; Cloud Security consultant based in Italy; lectures on Cybersecurity, AI &amp; Cloud Security at ITS ICT Piemonte. Write-ups in this series state their method, limits and sources.">AI &amp; Cloud Security consultant based in Italy; lectures on Cybersecurity, AI &amp; Cloud Security at ITS ICT Piemonte. Write-ups in this series state their method, limits and sources.</p>
+      <div class="ab-links">
+        <a class="ab-cta" href="mailto:me@paolocostanzo.com" data-it="Scrivimi →" data-en="Get in touch →">Get in touch →</a>
+        <a href="https://paolocostanzo.com" target="_blank" rel="noopener noreferrer">paolocostanzo.com</a>
+        <a href="https://www.linkedin.com/in/paolocostanzoit/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/paolocostanzo" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.researchgate.net/profile/Paolo-Costanzo-2" target="_blank" rel="noopener noreferrer">ResearchGate</a>
+        <a href="https://github.com/modelcontextprotocol/rust-sdk/pull/1402" target="_blank" rel="noopener noreferrer" title="Model Context Protocol (Agentic AI Foundation / Linux Foundation)">Contributor · Model Context Protocol Rust SDK (AAIF)</a>
+        <a href="https://genai.owasp.org/initiatives/ai-red-teaming-initiative/" target="_blank" rel="noopener noreferrer" title="OWASP GenAI Security Project">Contributor · OWASP GenAI Security Project · OWASP Member</a>
+        <a href="https://github.com/OWASP/AISVS/pulls?q=is%3Apr+author%3Apaolocostanzo+is%3Amerged" target="_blank" rel="noopener noreferrer" title="OWASP AI Security Verification Standard">Contributor · OWASP AISVS</a>
+        <a href="https://github.com/OWASP/Agentic-Evidence/blob/main/docs/research/mcp-approval-binding-and-digest-provenance.md" target="_blank" rel="noopener noreferrer" title="OWASP Agentic Evidence">Contributor · OWASP Agentic Evidence</a>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="article-footer">
+    <a href="../" data-it="← tutti gli articoli" data-en="← all articles">← all articles</a>
+    <span class="footer-copy" data-it="© 2026 Paolo Costanzo" data-en="© 2026 Paolo Costanzo">© 2026 Paolo Costanzo</span>
+    <a href="https://www.linkedin.com/in/paolocostanzoit/" target="_blank" rel="noopener noreferrer">LinkedIn →</a>
+  </footer>
+
+  <button id="back-top" type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})" data-it="↑ top" data-en="↑ top">↑ top</button>
+
+  <script>
+    (function(){
+      function resolveInitialLang(){
+        try {
+          var stored = localStorage.getItem('lang');
+          if (stored === 'it' || stored === 'en') return stored;
+        } catch(e) {}
+        var nav = '';
+        try { nav = (navigator.languages && navigator.languages[0]) || navigator.language || ''; } catch(e) {}
+        nav = String(nav).toLowerCase();
+        if (nav.indexOf('en') === 0) return 'en';
+        return 'en';
+      }
+
+      function setLang(lang){
+        var next = lang === 'en' ? 'en' : 'it';
+        document.documentElement.lang = next;
+        document.querySelectorAll('[data-it]').forEach(function(el){
+          var value = el.getAttribute(next === 'en' ? 'data-en' : 'data-it');
+          if (value === null) return;
+          if (el.tagName === 'META') {
+            el.setAttribute('content', value);
+          } else if (el.tagName === 'IMG') {
+            el.setAttribute('alt', value);
+          } else if (el.tagName === 'TITLE') {
+            document.title = value;
+          } else {
+            el.innerHTML = value;
+          }
+        });
+        document.querySelectorAll('.lang-btn').forEach(function(button){
+          var on = button.textContent.trim().toLowerCase() === next;
+          button.classList.toggle('active', on);
+          button.setAttribute('aria-pressed', String(on));
+        });
+        try { localStorage.setItem('lang', next); } catch(e) {}
+      }
+
+      window.setLang = setLang;
+      setLang(resolveInitialLang());
+    })();
+
+    window.addEventListener('scroll', function(){
+      var root = document.documentElement;
+      var total = root.scrollHeight - root.clientHeight;
+      var percent = total > 0 ? (root.scrollTop / total) * 100 : 0;
+      document.getElementById('read-bar').style.width = percent + '%';
+      var bt = document.getElementById('back-top');
+      bt.classList.toggle('vis', root.scrollTop > 350);
+      // as the footer comes into view, the button rises with it and never covers "LinkedIn"
+      var footer = document.querySelector('footer');
+      if (footer) {
+        var fTop = footer.getBoundingClientRect().top;
+        bt.style.bottom = fTop < window.innerHeight ? (window.innerHeight - fTop + 12) + 'px' : '1.75rem';
+      }
+    }, { passive:true });
+  </script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 876" width="720" height="876" role="img" aria-label="Phishing chain: email, Brivity click-tracking, app.brivity.com, alwaysdata /.git/ redirector, kit on DigitalOcean, server-side filter; scanners end on 403, only the author's click reached the login page">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff6a00"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#888"/></marker>
+  </defs>
+  <style>
+    .bg{fill:#0d0d0d}
+    .box{fill:#141414;stroke:#2a2a2a;stroke-width:1.5}
+    .kit{fill:#1a0f08;stroke:#ff6a00;stroke-width:1.5}
+    .bad{fill:#1a0a0a;stroke:#ff5555;stroke-width:1.5}
+    .me{fill:#14140a;stroke:#ffaa00;stroke-width:1.5;stroke-dasharray:6 4}
+    .t{font-family:'JetBrains Mono',Menlo,Consolas,monospace;font-size:15px;fill:#e8e8e8}
+    .s{font-family:'JetBrains Mono',Menlo,Consolas,monospace;font-size:12.5px;fill:#9a9a9a}
+    .lab{font-family:'JetBrains Mono',Menlo,Consolas,monospace;font-size:12.5px;fill:#ff6a00}
+    .zone{font-family:'JetBrains Mono',Menlo,Consolas,monospace;font-size:11px;fill:#666;letter-spacing:2px}
+    .ln{stroke:#ff6a00;stroke-width:1.8;fill:none}
+    .lg{stroke:#888;stroke-width:1.5;fill:none;stroke-dasharray:5 4}
+  </style>
+  <rect class="bg" x="0" y="0" width="720" height="876" rx="6"/>
+  <text class="zone" x="24" y="30">LEGITIMATE SERVICES, ABUSED</text>
+  <line x1="24" y1="40" x2="696" y2="40" stroke="#2a2a2a"/>
+
+  <rect class="box" x="140" y="56" width="440" height="70" rx="4"/>
+  <text class="t" x="360" y="84" text-anchor="middle">Email "Banco BPM"</text>
+  <text class="s" x="360" y="106" text-anchor="middle">From: messages@brivity.com · SPF/DKIM/DMARC pass</text>
+
+  <path class="ln" d="M360,126 V162" marker-end="url(#ar)"/>
+  <text class="lab" x="372" y="149">click</text>
+
+  <rect class="box" x="140" y="166" width="440" height="70" rx="4"/>
+  <text class="t" x="360" y="194" text-anchor="middle">content.brivity.com/ls/click</text>
+  <text class="s" x="360" y="216" text-anchor="middle">SendGrid link tracking (CloudFront)</text>
+
+  <path class="ln" d="M360,236 V272" marker-end="url(#ar)"/>
+  <text class="lab" x="372" y="259">307 · 307 · 302</text>
+
+  <rect class="box" x="140" y="276" width="440" height="70" rx="4"/>
+  <text class="t" x="360" y="304" text-anchor="middle">app.brivity.com · track_click</text>
+  <text class="s" x="360" y="326" text-anchor="middle">the CRM logs the click (DataDome protects this host)</text>
+
+  <path class="ln" d="M360,346 V382" marker-end="url(#ar)"/>
+  <text class="lab" x="372" y="369">302</text>
+
+  <rect class="box" x="140" y="386" width="440" height="70" rx="4"/>
+  <text class="t" x="360" y="414" text-anchor="middle">dinace.alwaysdata.net/.git/iky/</text>
+  <text class="s" x="360" y="436" text-anchor="middle">redirector on a PaaS, inside a /.git/ path</text>
+
+  <path class="ln" d="M360,456 V500" marker-end="url(#ar)"/>
+  <text class="lab" x="372" y="478">302</text>
+
+  <text class="zone" x="24" y="492">THE KIT</text>
+  <line x1="24" y1="482" x2="330" y2="482" stroke="#2a2a2a"/>
+  <line x1="460" y1="482" x2="696" y2="482" stroke="#2a2a2a"/>
+
+  <rect class="kit" x="110" y="504" width="500" height="70" rx="4"/>
+  <text class="t" x="360" y="532" text-anchor="middle">ww1-bpm-accessoconfirmaziones.aopeinture.fr</text>
+  <text class="s" x="360" y="554" text-anchor="middle">/nzm-v3s/ · DigitalOcean · nginx, PHP 8.4, Plesk</text>
+
+  <path class="ln" d="M360,574 V610" marker-end="url(#ar)"/>
+  <text class="lab" x="372" y="597">302</text>
+
+  <rect class="kit" x="210" y="614" width="300" height="56" rx="4"/>
+  <text class="t" x="360" y="640" text-anchor="middle">inde1.php</text>
+  <text class="s" x="360" y="660" text-anchor="middle">server-side filter</text>
+
+  <path class="ln" d="M300,670 L190,736" marker-end="url(#ar)"/>
+  <text class="lab" x="24" y="690">302: every full-</text><text class="lab" x="24" y="706">chain public scan</text>
+  <path class="lg" d="M420,670 L530,736" marker-end="url(#ag)"/>
+  <text class="s" x="486" y="705">only the author's click (n=1)</text>
+
+  <rect class="bad" x="40" y="740" width="300" height="70" rx="4"/>
+  <text class="t" x="190" y="768" text-anchor="middle">403.php</text>
+  <text class="s" x="190" y="790" text-anchor="middle">403 Forbidden, 194 bytes</text>
+
+  <rect class="me" x="380" y="740" width="300" height="70" rx="4"/>
+  <text class="t" x="530" y="768" text-anchor="middle">Bpm-home.php?token=…</text>
+  <text class="s" x="530" y="790" text-anchor="middle">login page</text>
+
+  <text class="s" x="360" y="836" text-anchor="middle">4 hosts · 5 redirects before the kit, 2 inside</text><text class="s" x="360" y="856" text-anchor="middle">source: urlscan 19 Nov 13:43Z + the author's click</text>
+</svg>
