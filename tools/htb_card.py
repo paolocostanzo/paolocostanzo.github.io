@@ -13,8 +13,8 @@ LOGO = "m22.5106 6.4566.0008-.0123a.888.888 0 0 0-.2717-.6384c-.0084-.0084-.018-
 USER_ID = 2960827
 SHOW_GLOBAL_UNDER = 1000  # hide the volatile global position if it drifts past this
 # National standing is fixed text (not in HTB's public API). Set to None to hide it
-# and fall back to the global-rank layout, e.g. if the position leaves the top 10.
-COUNTRY_LABEL, COUNTRY_STANDING = "ITALY", "TOP 10"
+# and fall back to the global-rank layout, e.g. if the position leaves the top 5.
+COUNTRY_LABEL, COUNTRY_STANDING = "ITALY", "TOP 5"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
 STATE = ASSETS / "htb-state.json"
