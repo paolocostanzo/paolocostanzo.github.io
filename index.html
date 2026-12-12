@@ -189,7 +189,7 @@
     .cert-item.new{border-color:rgba(255,106,0,0.45);color:var(--text)}
     .cert-item .iss{color:#4a4a4a}
     .certs-more{max-height:0;overflow:hidden;opacity:0;transition:max-height .35s ease,opacity .25s ease,margin-top .3s ease;margin-top:0}
-    .certs-more.open{max-height:600px;opacity:1;margin-top:0.5rem}
+    .certs-more.open{max-height:900px;opacity:1;margin-top:0.5rem}
     .certs-toggle{margin-top:1rem;background:none;border:1px dashed var(--border);padding:0.6rem 1.1rem;cursor:pointer;
                   font-family:var(--mono);font-size:0.65rem;color:var(--muted);letter-spacing:0.12em;text-transform:uppercase;
                   display:inline-flex;align-items:center;gap:0.6rem;transition:border-color .2s,color .2s}
@@ -309,7 +309,7 @@
   <div class="hero-stats fade-up d3">
     <div class="stat"><span class="stat-num">15</span><span class="stat-label" data-it="Persone nel team al picco · CoDe RTD" data-en="Team at peak · CoDe RTD">Team at peak · CoDe RTD</span></div>
     <div class="stat"><span class="stat-num" data-it="~1 M€" data-en="~€1M">~€1M</span><span class="stat-label" data-it="Equity e fondi pubblici raccolti · CoDe RTD" data-en="Equity and grants secured · CoDe RTD">Equity and grants secured · CoDe RTD</span></div>
-    <div class="stat"><span class="stat-num">0/8</span><span class="stat-label" data-it="Agenti di coding che hanno richiesto l'ok a tool MCP cambiato" data-en="AI coding agents that re-asked when an approved MCP tool changed">AI coding agents that re-asked when an approved MCP tool changed</span></div>
+    <div class="stat"><span class="stat-num">0/8</span><span class="stat-label" data-it="Agenti che chiedono di nuovo l'ok se un tool MCP cambia" data-en="AI coding agents that re-asked when an approved MCP tool changed">AI coding agents that re-asked when an approved MCP tool changed</span></div>
   </div>
 </section>
 
@@ -734,11 +734,14 @@
       <span class="cert-item">Claude Code in Action <span class="iss">· Anthropic</span></span>
       <span class="cert-item">Claude in Amazon Bedrock <span class="iss">· Anthropic</span></span>
       <span class="cert-item">Red Hat AI Foundations — Executive <span class="iss">· Red Hat</span></span>
+      <span class="cert-item">LFD121 Developing Secure Software <span class="iss">· The Linux Foundation · 2026</span></span>
+      <span class="cert-item">Foundations of AI Security <span class="iss">· AttackIQ · 2026</span></span>
+      <span class="cert-item">Cyber Security Certificate <span class="iss">· TryHackMe · 2026</span></span>
     </div>
 
     <button type="button" class="certs-toggle" onclick="toggleCerts(this)" aria-expanded="false" aria-controls="certs-more">
       <span class="arrow">&#9660;</span>
-      <span class="cl-show" data-it="Mostra tutte (+11)" data-en="Show all (+11)">Show all (+11)</span>
+      <span class="cl-show" data-it="Mostra tutte (+14)" data-en="Show all (+14)">Show all (+14)</span>
       <span class="cl-hide" data-it="Mostra meno" data-en="Show less">Show less</span>
     </button>
     <a class="htb-card" href="https://app.hackthebox.com/public/users/2960827" target="_blank" rel="noopener noreferrer"><img src="/assets/htb-card-site.svg" width="360" height="76" alt="Hack The Box — Paolo Costanzo" loading="lazy" decoding="async"/></a>
