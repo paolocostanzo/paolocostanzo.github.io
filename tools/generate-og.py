@@ -168,12 +168,12 @@ def render(spec, out_path):
 MANIFEST = {
     "home": {
         "out": "og.png",
-        "kicker": "CLOUD & AI SECURITY RESEARCH",
-        "title": "PAOLO COSTANZO RESEARCH",
-        "accent": 1,
-        "subtitle": "Research reports · reproducible labs · technical field notes",
+        "kicker": "AI & CLOUD SECURITY · FIELD NOTES & LABS",
+        "title": "PAOLO COSTANZO AI SECURITY",
+        "accent": 2,
+        "subtitle": "AI & Cloud Security Consultant · Co-Founder & CEO, CoDe RTD",
         "footer": "paolocostanzo.github.io",
-        "badge": "RESEARCH",
+        "badge": "FIELD NOTES",
     },
     "ctf": {
         "out": "ctf/og.png",
