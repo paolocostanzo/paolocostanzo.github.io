@@ -6,33 +6,35 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title
-    data-it="Paolo Costanzo — AI &amp; Cloud Security Research"
-    data-en="Paolo Costanzo — AI &amp; Cloud Security Research"
-  >Paolo Costanzo — AI &amp; Cloud Security Research</title>
+    data-it="Paolo Costanzo — AI &amp; Cloud Security: appunti dal campo e lab"
+    data-en="Paolo Costanzo — AI &amp; Cloud Security: Field Notes &amp; Labs"
+  >Paolo Costanzo — AI &amp; Cloud Security: Field Notes &amp; Labs</title>
   <meta
     name="description"
-    data-it="Research report, laboratori riproducibili e note tecniche su cloud security, agentic AI/MCP, API e validazione offensiva autorizzata. Di Paolo Costanzo."
-    data-en="Research reports, reproducible labs and technical field notes on cloud security, agentic AI/MCP, APIs and authorized offensive validation. By Paolo Costanzo."
-    content="Research reports, reproducible labs and technical field notes on cloud security, agentic AI/MCP, APIs and authorized offensive validation. By Paolo Costanzo."
+    data-it="Appunti dal campo e lab sulla sicurezza di agenti AI, MCP e cloud AWS/Azure, di Paolo Costanzo. Consulenza AI &amp; Cloud Security · Fractional Head of AI Security."
+    data-en="Field notes and labs on securing AI agents, MCP and AWS/Azure cloud, by Paolo Costanzo. AI &amp; Cloud Security consulting · Fractional Head of AI Security."
+    content="Field notes and labs on securing AI agents, MCP and AWS/Azure cloud, by Paolo Costanzo. AI &amp; Cloud Security consulting · Fractional Head of AI Security."
   />
   <link rel="canonical" href="https://paolocostanzo.github.io/"/>
   <meta property="og:type" content="website"/>
-  <meta property="og:title" content="Paolo Costanzo — AI &amp; Cloud Security Research"/>
-  <meta property="og:description" data-it="Research report, laboratori riproducibili e note tecniche su cloud security, agentic AI/MCP, API e validazione offensiva autorizzata. Di Paolo Costanzo." data-en="Research reports, reproducible labs and technical field notes on cloud security, agentic AI/MCP, APIs and authorized offensive validation. By Paolo Costanzo." content="Research reports, reproducible labs and technical field notes on cloud security, agentic AI/MCP, APIs and authorized offensive validation. By Paolo Costanzo."/>
+  <meta property="og:title" content="Paolo Costanzo — AI &amp; Cloud Security: Field Notes &amp; Labs"/>
+  <meta property="og:description" data-it="Appunti dal campo e lab sulla sicurezza di agenti AI, MCP e cloud AWS/Azure, di Paolo Costanzo. Consulenza AI &amp; Cloud Security · Fractional Head of AI Security." data-en="Field notes and labs on securing AI agents, MCP and AWS/Azure cloud, by Paolo Costanzo. AI &amp; Cloud Security consulting · Fractional Head of AI Security." content="Field notes and labs on securing AI agents, MCP and AWS/Azure cloud, by Paolo Costanzo. AI &amp; Cloud Security consulting · Fractional Head of AI Security."/>
   <meta property="og:url" content="https://paolocostanzo.github.io/"/>
-  <meta property="og:image" content="https://paolocostanzo.github.io/og.png"/>
+  <meta property="og:image" content="https://paolocostanzo.github.io/og.png?v=20261212"/>
   <meta property="og:image:width" content="1200"/>
   <meta property="og:image:height" content="630"/>
   <meta name="twitter:card" content="summary_large_image"/>
-  <meta name="twitter:image" content="https://paolocostanzo.github.io/og.png"/>
+  <meta name="twitter:image" content="https://paolocostanzo.github.io/og.png?v=20261212"/>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Person",
+    "@id": "https://paolocostanzo.com/#person",
     "name": "Paolo Costanzo",
-    "url": "https://paolocostanzo.com",
-    "jobTitle": ["Independent security researcher", "Co-Founder & CEO", "Lecturer, Cybersecurity, AI & Cloud Security at ITS ICT Piemonte"],
-    "worksFor": { "@type": "Organization", "name": "CoDe – Research and Technological Development" },
+    "url": "https://paolocostanzo.com/",
+    "jobTitle": ["AI & Cloud Security Consultant", "Co-Founder & CEO, CoDe RTD"],
+    "description": "AI and cloud security consultant in Turin, Italy, and Co-Founder & CEO of CoDe RTD since 2020 (team of 15 at peak, ~€1M in equity and grants). Secures AI agents, MCP integrations and AWS/Azure cloud through AI red teaming, detection engineering and AI governance; available as a Fractional Head of AI Security.",
+    "worksFor": { "@type": "Organization", "name": "CoDe – Research and Technological Development", "alternateName": "CoDe RTD" },
     "address": { "@type": "PostalAddress", "addressCountry": "IT" },
     "sameAs": [
       "https://orcid.org/0009-0005-7205-5945",
@@ -47,7 +49,7 @@
   }
   </script>
   <link rel="icon" type="image/x-icon" href="/favicon.ico"/>
-  <link rel="alternate" type="application/rss+xml" title="NonèCostanzo — Security Research" href="https://paolocostanzo.github.io/feed.xml"/>
+  <link rel="alternate" type="application/rss+xml" title="NonèCostanzo — AI &amp; Cloud Security" href="https://paolocostanzo.github.io/feed.xml"/>
   <link rel="stylesheet" href="/assets/fonts/fonts.css"/>
   <style>
     :root{--orange:#ff6a00;--orange-faint:rgba(255,106,0,0.06);--black:#080808;--surface:#101010;--surface2:#161616;--border:#222;--text:#e8e8e8;--muted:#666;--mono:'Share Tech Mono',monospace;--sans:'Barlow',sans-serif;--condensed:'Barlow Condensed',sans-serif}
@@ -242,7 +244,7 @@
     .fade-up{animation:fadeUp 0.6s ease forwards;opacity:0}
     .d1{animation-delay:0.1s}.d2{animation-delay:0.2s}.d3{animation-delay:0.3s}.d4{animation-delay:0.4s}
     /* RESPONSIVE */
-    @media(max-width:900px){.desktop-nav{display:none}.hamburger{display:flex}.articles-list{grid-template-columns:1fr}}
+    @media(max-width:900px){.desktop-nav{display:none}.hamburger{display:flex}.articles-list{grid-template-columns:1fr}.articles-list>*{grid-column:1/-1!important}}
     @media(max-width:600px){.hero{padding:3rem 1.25rem 2.5rem}.hero h1{font-size:2.6rem}.hero-grid{opacity:0.06;width:55%}.hero-stats{gap:1.5rem}.filter-section{padding:1.25rem 1.25rem 1rem}.articles-section{padding:0.5rem 1.25rem 3rem}.skills-section{padding:2rem 1.25rem}footer{padding:1.5rem 1.25rem}.header-inner{padding:0 1.25rem}}
     @media(max-width:400px){.hero h1{font-size:2.1rem}.logo{font-size:0.8rem}}
   </style>
@@ -287,26 +289,26 @@
       <rect width="400" height="600" fill="url(#g)"/>
     </svg>
   </div>
-  <div class="hero-tag fade-up" data-it="AI &amp; Cloud Security Research" data-en="AI &amp; Cloud Security Research">AI &amp; Cloud Security Research</div>
-  <h1 class="fade-up d1">Paolo<br/><span class="accent">Costanzo</span><br/><span class="outline">Research</span></h1>
+  <div class="hero-tag fade-up" data-it="AI &amp; Cloud Security · Appunti dal campo e lab" data-en="AI &amp; Cloud Security · Field Notes &amp; Labs">AI &amp; Cloud Security · Field Notes &amp; Labs</div>
+  <h1 class="fade-up d1">Paolo<br/><span class="accent">Costanzo</span><br/><span class="outline">AI Security</span></h1>
   <p class="hero-sub fade-up d2">
     <strong
-      data-it="Ricercatore indipendente di sicurezza · Consulente AI &amp; Cloud Security · Docente di Cybersecurity, AI &amp; Cloud Security @ ITS ICT Piemonte"
-      data-en="Independent Security Researcher · AI &amp; Cloud Security Consultant · Instructor, Cybersecurity, AI &amp; Cloud Security @ ITS ICT Piemonte"
+      data-it="Consulente AI &amp; Cloud Security · Co-fondatore e CEO di CoDe RTD"
+      data-en="AI &amp; Cloud Security Consultant · Co-Founder &amp; CEO, CoDe RTD"
     >
-      Independent Security Researcher · AI &amp; Cloud Security Consultant · Instructor, Cybersecurity, AI &amp; Cloud Security @ ITS ICT Piemonte
+      AI &amp; Cloud Security Consultant · Co-Founder &amp; CEO, CoDe RTD
     </strong><br/>
-    <span data-it="Research report, laboratori riproducibili e note tecniche su cloud security, agentic AI/MCP, API e validazione offensiva autorizzata."
-          data-en="Research reports, reproducible labs and technical field notes on cloud security, agentic AI/MCP, APIs and authorized offensive validation.">Research reports, reproducible labs and technical field notes on cloud security, agentic AI/MCP, APIs and authorized offensive validation.</span>
+    <span data-it="Aiuto i CISO a mettere in sicurezza agenti AI, server MCP e cloud AWS/Azure: inventario, controlli, detection e governance, con un programma strutturato o come Fractional Head of AI Security. Ogni articolo dichiara metodo, limiti e fonti."
+          data-en="I help CISOs bring AI agents, MCP servers and AWS/Azure cloud under control: inventory, controls, detection and governance — as a program or as a Fractional Head of AI Security. Every write-up here states its method, limits and sources.">I help CISOs bring AI agents, MCP servers and AWS/Azure cloud under control: inventory, controls, detection and governance — as a program or as a Fractional Head of AI Security. Every write-up here states its method, limits and sources.</span>
   </p>
   <div class="hero-rg fade-up d2">
     <a href="https://paolocostanzo.com" target="_blank" rel="noopener" class="rg-link" data-it="Lavora con me → paolocostanzo.com" data-en="Work with me → paolocostanzo.com">Work with me → paolocostanzo.com</a>
-    <a href="https://www.researchgate.net/profile/Paolo-Costanzo-2" target="_blank" rel="noopener noreferrer" class="rg-link" data-it="Research profile → ResearchGate" data-en="Research profile → ResearchGate">Research profile → ResearchGate</a>
+    <a href="publications/" class="rg-link" data-it="Pubblicazioni →" data-en="Publications →">Publications →</a>
   </div>
   <div class="hero-stats fade-up d3">
-    <div class="stat"><span class="stat-num">Cloud Security</span><span class="stat-label">AWS · IAM · Identity</span></div>
-    <div class="stat"><span class="stat-num">Agentic AI</span><span class="stat-label">LLM · MCP · Tool Auth · Telemetry</span></div>
-    <div class="stat"><span class="stat-num">Offensive Validation</span><span class="stat-label">Scope · Evidence · Report</span></div>
+    <div class="stat"><span class="stat-num">15</span><span class="stat-label" data-it="Persone nel team (massimo) · CoDe RTD" data-en="Team at peak · CoDe RTD">Team at peak · CoDe RTD</span></div>
+    <div class="stat"><span class="stat-num" data-it="~1 M€" data-en="~€1M">~€1M</span><span class="stat-label" data-it="Equity e fondi pubblici raccolti · CoDe RTD" data-en="Equity and grants secured · CoDe RTD">Equity and grants secured · CoDe RTD</span></div>
+    <div class="stat"><span class="stat-num">0/8</span><span class="stat-label" data-it="Agenti AI che richiedono di nuovo l'ok se un tool MCP cambia" data-en="AI coding agents that re-asked approval when an MCP tool changed">AI coding agents that re-asked approval when an MCP tool changed</span></div>
   </div>
 </section>
 
@@ -325,7 +327,7 @@
     <div class="contrib-item">
       <a href="https://genai.owasp.org/initiatives/ai-red-teaming-initiative/" target="_blank" rel="noopener noreferrer" title="OWASP GenAI Security Project"><img src="brand/OWASP_GenAI_Security_Project_Logo_White.png" alt="OWASP GenAI Security Project" width="156" height="42"/></a>
       <div class="contrib-meta">
-        <div class="contrib-top"><span class="contrib-badge">Contributor</span><span class="contrib-badge">OWASP Member</span><span class="contrib-since" data-it="dal 2026" data-en="since 2026">since 2026</span></div>
+        <div class="contrib-top"><span class="contrib-badge">Elite Contributor</span><span class="contrib-badge">OWASP Member</span><span class="contrib-since" data-it="dal 2026" data-en="since 2026">since 2026</span></div>
         <a href="https://genai.owasp.org/initiatives/ai-red-teaming-initiative/" target="_blank" rel="noopener noreferrer" data-it="OWASP GenAI Security Project →" data-en="OWASP GenAI Security Project →">OWASP GenAI Security Project →</a>
         <a href="https://github.com/OWASP/AISVS/pulls?q=is%3Apr+author%3Apaolocostanzo+is%3Amerged" target="_blank" rel="noopener noreferrer" data-it="OWASP AISVS →" data-en="OWASP AISVS →">OWASP AISVS →</a>
         <a href="https://github.com/GenAI-Security-Project/GenAI-Red-Team-Lab/pull/107" target="_blank" rel="noopener noreferrer" data-it="OWASP GenAI Red Team Lab →" data-en="OWASP GenAI Red Team Lab →">OWASP GenAI Red Team Lab →</a>
@@ -357,6 +359,27 @@
 <!-- GRID: articles + CTF terminal -->
 <section class="articles-section">
   <div class="articles-list" id="articles-list">
+    <!-- CLASSIFIED -->
+    <div class="article-card classified-card fade-up d1" data-category="ai cloud" style="grid-column:span 2;cursor:default">
+      <div class="card-meta">
+        <span class="card-tag" style="color:#ff6a00;border-color:#ff6a00">[ BRIEFING ]</span>
+        <span class="card-date" style="color:#555" data-it="in evidenza" data-en="pinned">pinned</span>
+      </div>
+      <div class="card-title" data-it="Da dove partire: per i CISO" data-en="Start here — for CISOs">Start here — for CISOs</div>
+      <p class="card-excerpt" style="font-family:var(--mono);font-size:0.72rem;line-height:1.8;color:#8a8a8a">
+        <a href="would-your-logs-catch-it-ai-coding-agents/" style="color:#e8e8e8;text-decoration:underline" data-it="// 01 → I tuoi log se ne sarebbero accorti?" data-en="// 01 → Would your logs have caught it?">// 01 → Would your logs have caught it?</a><br/>
+        <a href="approved-mcp-tools-can-change-after-you-say-yes/" style="color:#e8e8e8;text-decoration:underline" data-it="// 02 → Hai approvato il tool. Poi è cambiato." data-en="// 02 → You approved the tool. Then it changed.">// 02 → You approved the tool. Then it changed.</a><br/>
+        <a href="publications/#works" style="color:#e8e8e8;text-decoration:underline" data-it="// 03 → Outside the Prompt: lo studio completo (preprint)" data-en="// 03 → Outside the Prompt: the full study (preprint)">// 03 → Outside the Prompt: the full study (preprint)</a><br/>
+        <span data-it="// Programmi di sicurezza AI e cloud · Fractional Head of AI Security" data-en="// AI &amp; cloud security programs · Fractional Head of AI Security">// AI &amp; cloud security programs · Fractional Head of AI Security</span><br/>
+        <span data-it="// Prima il perimetro. Poi le evidenze." data-en="// Scope first. Evidence after.">// Scope first. Evidence after.</span><br/>
+        <a href="https://paolocostanzo.com/meeting" target="_blank" rel="noopener" style="color:#ff6a00;text-decoration:underline" data-it="// → prenota una call" data-en="// → book a call">// → book a call</a>
+      </p>
+      <div class="card-footer" style="border-top-color:#1a1a1a">
+        <div style="font-family:var(--mono);font-size:0.6rem;color:#555;letter-spacing:0.15em">CLEARANCE GRANTED // ENGAGEMENTS OPEN</div>
+        <div style="font-family:var(--mono);font-size:0.7rem;color:#555">&#128275;</div>
+      </div>
+    </div>
+
     <!-- ANATOMY #2 2026-11-30 (most recent post) -->
     <a class="article-card fade-up d1" data-category="threat-intel" href="anatomy-02-banco-bpm-phishing-chain/" style="grid-column:span 2;border-left:3px solid var(--orange)">
       <div class="card-meta">
@@ -376,6 +399,34 @@
       </div>
     </a>
 
+    <div class="article-card fade-up d1" data-category="ai appsec" style="grid-column:span 2">
+      <div class="card-meta">
+        <span class="card-tag" data-it="Serie · Agentic AI · MCP · Lab riproducibili · Preprint" data-en="Series · Agentic AI · MCP · Reproducible labs · Preprint">Series · Agentic AI · MCP · Reproducible labs · Preprint</span>
+        <span class="card-date" data-it="Set – Ott 2026" data-en="Sep – Oct 2026">Sep – Oct 2026</span>
+      </div>
+      <a class="card-title" href="outside-the-prompt-ai-agent-vulnerabilities-summer-2026/" data-it="Outside the Prompt — uno studio in quattro parti sugli agenti AI di programmazione" data-en="Outside the Prompt — a four-part study of AI coding agents">Outside the Prompt — a four-part study of AI coding agents</a>
+      <p class="card-excerpt" data-it="Dove scattano le falle degli agenti AI: prima che il modello entri in gioco, nell&#x27;interfaccia che lo circonda, nelle tubature che lo collegano ai tool, oppure nell&#x27;autorità che gli era stata data. Dieci divulgazioni classificate, otto agenti AI di programmazione misurati su una VM pulita, i log predefiniti di cinque agenti messi alla prova contro ore di uso normale. Raccolta in un preprint pubblicato il 1° novembre 2026 (Zenodo, non sottoposto a revisione tra pari)." data-en="Where AI agent flaws trigger: before the model is involved, in the interface around it, in the plumbing that connects it to tools, or in the authority it was given. Ten disclosures classified, eight AI coding agents measured on a clean VM, the default logs of five agents tested against hours of normal use. Collected in a preprint published on 1 November 2026 (Zenodo, not peer reviewed).">Where AI agent flaws trigger: before the model is involved, in the interface around it, in the plumbing that connects it to tools, or in the authority it was given. Ten disclosures classified, eight AI coding agents measured on a clean VM, the default logs of five agents tested against hours of normal use. Collected in a preprint published on 1 November 2026 (Zenodo, not peer reviewed).</p>
+      <div class="series-parts" style="display:flex;flex-direction:column;gap:0.4rem;font-family:var(--mono);font-size:0.72rem;line-height:1.5">
+        <!-- OUTSIDE THE PROMPT 2026-09-29 -->
+        <a href="outside-the-prompt-ai-agent-vulnerabilities-summer-2026/" style="color:var(--text)" data-it="01 · 29 Set — Fuori dal prompt: cosa hanno in comune le vulnerabilità degli agenti AI di quest&#x27;estate →" data-en="01 · 29 Sep — Outside the prompt: what this summer&#x27;s AI agent vulnerabilities have in common →">01 · 29 Sep — Outside the prompt: what this summer's AI agent vulnerabilities have in common →</a>
+        <!-- TRUSTING A REPO 2026-10-13 -->
+        <a href="trusting-a-repo-means-trusting-its-mcp-servers/" style="color:var(--text)" data-it="02 · 13 Ott — Fidarsi di un repo oggi vuol dire fidarsi dei suoi server MCP →" data-en="02 · 13 Oct — Trusting a repo now means trusting its MCP servers →">02 · 13 Oct — Trusting a repo now means trusting its MCP servers →</a>
+        <!-- TOOLS AFTER APPROVAL 2026-10-20 -->
+        <a href="approved-mcp-tools-can-change-after-you-say-yes/" style="color:var(--text)" data-it="03 · 20 Ott — Hai approvato il tool. Poi è cambiato. →" data-en="03 · 20 Oct — You approved the tool. Then it changed. →">03 · 20 Oct — You approved the tool. Then it changed. →</a>
+        <!-- WOULD YOUR LOGS 2026-10-27 -->
+        <a href="would-your-logs-catch-it-ai-coding-agents/" style="color:var(--text)" data-it="04 · 27 Ott — I tuoi log se ne sarebbero accorti? →" data-en="04 · 27 Oct — Would your logs have caught it? →">04 · 27 Oct — Would your logs have caught it? →</a>
+      </div>
+      <div class="res-meta">
+        <span class="ok" data-it="10 divulgazioni · 8 client · 5 agenti" data-en="10 disclosures · 8 clients · 5 agents">10 disclosures · 8 clients · 5 agents</span>
+        <span class="ok" data-it="Lab riproducibili · 18 + 61 + 272 test" data-en="Reproducible labs · 18 + 61 + 272 tests">Reproducible labs · 18 + 61 + 272 tests</span>
+        <span><a href="https://doi.org/10.5281/zenodo.23867645" target="_blank" rel="noopener noreferrer" style="color:inherit">Preprint · DOI 10.5281/zenodo.23867645</a></span>
+      </div>
+      <div class="card-footer">
+        <div class="difficulty"><div class="dot" style="background:#ffaa00"></div><span class="difficulty-text" style="color:#ffaa00">Medium</span></div>
+        <div style="display:flex;align-items:center;gap:0.75rem"><span class="card-read" data-it="4 parti · 102 min" data-en="4 parts · 102 min">4 parts · 102 min</span><span class="card-arrow">&rarr;</span></div>
+      </div>
+    </div>
+
     <!-- HOLO 2026-11-16 -->
     <a class="article-card fade-up d1" data-category="ai" href="agente-offensivo-autonomo-holo/">
       <div class="card-meta">
@@ -392,82 +443,6 @@
       <div class="card-footer">
         <div class="difficulty"><div class="dot" style="background:#ff3b3b"></div><span class="difficulty-text" style="color:#ff3b3b">Hard</span></div>
         <div style="display:flex;align-items:center;gap:0.75rem"><span class="card-read">18 min</span><span class="card-arrow">&rarr;</span></div>
-      </div>
-    </a>
-
-    <!-- WOULD YOUR LOGS 2026-10-27 -->
-    <a class="article-card fade-up d1" data-category="ai appsec" href="would-your-logs-catch-it-ai-coding-agents/">
-      <div class="card-meta">
-        <span class="card-tag" data-it="Agentic AI · Detection · MCP · Lab riproducibile" data-en="Agentic AI · Detection · MCP · Reproducible lab">Agentic AI · Detection · MCP · Reproducible lab</span>
-        <span class="card-date" data-it="27 Ott 2026" data-en="27 Oct 2026">27 Oct 2026</span>
-      </div>
-      <div class="card-title" data-it="I tuoi log se ne sarebbero accorti?" data-en="Would your logs have caught it?">Would your logs have caught it?</div>
-      <p class="card-excerpt" data-it="Abbiamo riprodotto gli eventi della seconda e della terza parte in cinque agenti AI per la programmazione e controllato quali log predefiniti e quale telemetria dell&#x27;host li registrano, a confronto con ore di uso normale. Abbiamo anche contato quali tool dei server MCP ufficiali passano dalle difese che quei server stessi hanno." data-en="We replayed the events of parts 2 and 3 in five AI coding agents and checked which default logs and host telemetry record them, against hours of normal use. We also counted which tools of official MCP servers pass through their own defences.">We replayed the events of parts 2 and 3 in five AI coding agents and checked which default logs and host telemetry record them, against hours of normal use. We also counted which tools of official MCP servers pass through their own defences.</p>
-      <div class="res-meta">
-        <span class="ok" data-it="5 client · 9 coppie su 13 distinte · 0 falsi allarmi" data-en="5 clients · 9 of 13 pairs told apart · 0 false alarms">5 clients · 9 of 13 pairs told apart · 0 false alarms</span>
-        <span class="ok" data-it="Lab riproducibile · 272 test" data-en="Reproducible lab · 272 tests">Reproducible lab · 272 tests</span>
-        <span data-it="Serie · parte 4 di 4" data-en="Series · part 4 of 4">Series · part 4 of 4</span>
-      </div>
-      <div class="card-footer">
-        <div class="difficulty"><div class="dot" style="background:#ffaa00"></div><span class="difficulty-text" style="color:#ffaa00">Medium</span></div>
-        <div style="display:flex;align-items:center;gap:0.75rem"><span class="card-read">35 min</span><span class="card-arrow">&rarr;</span></div>
-      </div>
-    </a>
-
-    <!-- TOOLS AFTER APPROVAL 2026-10-20 -->
-    <a class="article-card fade-up d1" data-category="ai appsec" href="approved-mcp-tools-can-change-after-you-say-yes/">
-      <div class="card-meta">
-        <span class="card-tag" data-it="Agentic AI · AI Security · MCP · Lab riproducibile" data-en="Agentic AI · AI Security · MCP · Reproducible lab">Agentic AI · AI Security · MCP · Reproducible lab</span>
-        <span class="card-date" data-it="20 Ott 2026" data-en="20 Oct 2026">20 Oct 2026</span>
-      </div>
-      <div class="card-title" data-it="Hai approvato il tool. Poi è cambiato." data-en="You approved the tool. Then it changed.">You approved the tool. Then it changed.</div>
-      <p class="card-excerpt" data-it="Abbiamo cambiato ciò che dice un tool MCP già approvato in otto agenti di programmazione con AI, tra cui Claude Code, Codex CLI, Gemini CLI, Cursor e VS Code. Nessuno ha chiesto di nuovo il permesso: l'approvazione segue il nome del tool, non la sua descrizione." data-en="We changed what an approved MCP tool says in eight AI coding agents, including Claude Code, Codex CLI, Gemini CLI, Cursor and VS Code. None asked for permission again: approvals follow the tool's name, not its description.">We changed what an approved MCP tool says in eight AI coding agents, including Claude Code, Codex CLI, Gemini CLI, Cursor and VS Code. None asked for permission again: approvals follow the tool's name, not its description.</p>
-      <div class="res-meta">
-        <span class="ok" data-it="8 client · 60 esecuzioni + 2 editor" data-en="8 clients · 60 runs + 2 editors">8 clients · 60 runs + 2 editors</span>
-        <span class="ok" data-it="Lab riproducibile · 61/61 test" data-en="Reproducible lab · 61/61 tests">Reproducible lab · 61/61 tests</span>
-        <span data-it="Serie · parte 3 di 4" data-en="Series · part 3 of 4">Series · part 3 of 4</span>
-      </div>
-      <div class="card-footer">
-        <div class="difficulty"><div class="dot" style="background:#ffaa00"></div><span class="difficulty-text" style="color:#ffaa00">Medium</span></div>
-        <div style="display:flex;align-items:center;gap:0.75rem"><span class="card-read">23 min</span><span class="card-arrow">&rarr;</span></div>
-      </div>
-    </a>
-
-    <!-- TRUSTING A REPO 2026-10-13 -->
-    <a class="article-card fade-up d1" data-category="ai appsec" href="trusting-a-repo-means-trusting-its-mcp-servers/">
-      <div class="card-meta">
-        <span class="card-tag" data-it="Agentic AI · AI Security · MCP · Lab riproducibile" data-en="Agentic AI · AI Security · MCP · Reproducible lab">Agentic AI · AI Security · MCP · Reproducible lab</span>
-        <span class="card-date" data-it="13 Ott 2026" data-en="13 Oct 2026">13 Oct 2026</span>
-      </div>
-      <div class="card-title" data-it="Fidarsi di un repo oggi vuol dire fidarsi dei suoi server MCP" data-en="Trusting a repo now means trusting its MCP servers">Trusting a repo now means trusting its MCP servers</div>
-      <p class="card-excerpt" data-it="Abbiamo aperto lo stesso repository, che dichiara lo stesso server MCP innocuo, in otto agenti AI di programmazione su una VM pulita. In sessione interattiva nessuno l'ha avviato prima della nostra risposta, ma in cinque dei sei client che chiedono la risposta preselezionata è quella che dà fiducia, e per tre di loro fidarsi della cartella equivale ad avviare i suoi server. Claude Code è il più prudente tra i client che fanno una domanda e avvia il server del progetto senza alcuna domanda in modalità non interattiva. Richieste esatte, 75 celle ripetute, ricontrollo sulle release del 9 ottobre, lab riproducibile con 18 test e i comandi per controllare il proprio ambiente." data-en="We opened the same repository, declaring the same harmless MCP server, in eight AI coding agents on a clean VM. In an interactive session, none started it before we answered, but in five of the six clients that ask, the pre-selected answer is the one that trusts, and for three of them trusting the folder is the same act as starting its servers. Claude Code is the most careful of the clients that ask and starts the project's server with no question in non-interactive mode. Exact prompts, 75 repeated cells, a re-check on the releases of 9 October, a reproducible lab with 18 tests, and the commands to check your own setup.">We opened the same repository, declaring the same harmless MCP server, in eight AI coding agents on a clean VM. In an interactive session, none started it before we answered, but in five of the six clients that ask, the pre-selected answer is the one that trusts, and for three of them trusting the folder is the same act as starting its servers. Claude Code is the most careful of the clients that ask and starts the project's server with no question in non-interactive mode. Exact prompts, 75 repeated cells, a re-check on the releases of 9 October, a reproducible lab with 18 tests, and the commands to check your own setup.</p>
-      <div class="res-meta">
-        <span class="ok" data-it="8 client · 75 celle ripetute" data-en="8 clients · 75 repeated cells">8 clients · 75 repeated cells</span>
-        <span class="ok" data-it="Lab riproducibile · 18/18 test" data-en="Reproducible lab · 18/18 tests">Reproducible lab · 18/18 tests</span>
-        <span data-it="Serie · parte 2 di 4" data-en="Series · part 2 of 4">Series · part 2 of 4</span>
-      </div>
-      <div class="card-footer">
-        <div class="difficulty"><div class="dot" style="background:#ffaa00"></div><span class="difficulty-text" style="color:#ffaa00">Medium</span></div>
-        <div style="display:flex;align-items:center;gap:0.75rem"><span class="card-read">29 min</span><span class="card-arrow">&rarr;</span></div>
-      </div>
-    </a>
-
-    <!-- OUTSIDE THE PROMPT 2026-09-29 -->
-    <a class="article-card fade-up d1" data-category="ai appsec" href="outside-the-prompt-ai-agent-vulnerabilities-summer-2026/">
-      <div class="card-meta">
-        <span class="card-tag" data-it="Agentic AI · AI Security · MCP · AppSec" data-en="Agentic AI · AI Security · MCP · AppSec">Agentic AI · AI Security · MCP · AppSec</span>
-        <span class="card-date" data-it="29 Set 2026" data-en="29 Sep 2026">29 Sep 2026</span>
-      </div>
-      <div class="card-title" data-it="Fuori dal prompt: cosa hanno in comune le vulnerabilità degli agenti AI di quest'estate" data-en="Outside the prompt: what this summer's AI agent vulnerabilities have in common">Outside the prompt: what this summer's AI agent vulnerabilities have in common</div>
-      <p class="card-excerpt" data-it="Dieci vulnerabilità di agenti AI rese pubbliche tra fine giugno e fine settembre 2026 (assistenti di programmazione, server MCP, integrazioni negli IDE, workflow di CI), classificate in base a dove scatta la falla: prima che il modello entri in gioco, nell'interfaccia che lo circonda, nelle tubature che lo collegano ai tool, oppure nell'autorità che gli era stata data. In sei casi su dieci il giudizio del modello non è mai stato il fattore decisivo. Apre una serie in quattro parti che si chiude con un preprint a inizio novembre." data-en="Ten AI agent vulnerabilities disclosed between late June and late September 2026 (coding assistants, MCP servers, IDE integrations, CI workflows), classified by where the flaw triggers: before the model is involved, in the interface around it, in the plumbing that connects it to tools, or in the authority it was given. In six of ten, the model's judgment was never the deciding factor. Opens a four-part series ending in a preprint in early November.">Ten AI agent vulnerabilities disclosed between late June and late September 2026 (coding assistants, MCP servers, IDE integrations, CI workflows), classified by where the flaw triggers: before the model is involved, in the interface around it, in the plumbing that connects it to tools, or in the authority it was given. In six of ten, the model's judgment was never the deciding factor. Opens a four-part series ending in a preprint in early November.</p>
-      <div class="res-meta">
-        <span class="ok" data-it="10 divulgazioni" data-en="10 disclosures">10 disclosures</span>
-        <span class="ok" data-it="Fonti primarie verificate" data-en="Verified primary sources">Verified primary sources</span>
-        <span data-it="Serie · parte 1 di 4" data-en="Series · part 1 of 4">Series · part 1 of 4</span>
-      </div>
-      <div class="card-footer">
-        <div class="difficulty"><div class="dot" style="background:#ffaa00"></div><span class="difficulty-text" style="color:#ffaa00">Medium</span></div>
-        <div style="display:flex;align-items:center;gap:0.75rem"><span class="card-read">15 min</span><span class="card-arrow">&rarr;</span></div>
       </div>
     </a>
 
@@ -546,27 +521,6 @@
       <div class="card-footer">
         <div class="difficulty"><div class="dot" style="background:#ff3333"></div><span class="difficulty-text" style="color:#ff3333">Hard</span></div>
         <div style="display:flex;align-items:center;gap:0.75rem"><span class="card-read">35 min · WIP</span><span class="card-arrow">&rarr;</span></div>
-      </div>
-    </a>
-
-    <!-- CLASSIFIED -->
-    <a href="https://paolocostanzo.com/meeting" target="_blank" rel="noopener" class="article-card classified-card fade-up d3" data-category="threat-intel">
-      <div class="card-meta">
-        <span class="card-tag" style="color:#ff6a00;border-color:#ff6a00">[ CLEARANCE GRANTED ]</span>
-        <span class="card-date" style="color:#555">now</span>
-      </div>
-      <div class="card-title" data-it="Incarichi aperti" data-en="Engagements open">Engagements open</div>
-      <p class="card-excerpt" style="font-family:var(--mono);font-size:0.72rem;line-height:1.8;color:#8a8a8a"
-         data-it="// ACCESS GRANTED&lt;br/&gt;// AI agent &amp;amp; cloud security assessments&lt;br/&gt;// Prima il perimetro. Poi le evidenze.&lt;br/&gt;&lt;span style=&quot;color:#ff6a00&quot;&gt;// → paolocostanzo.com&lt;/span&gt;"
-         data-en="// ACCESS GRANTED&lt;br/&gt;// AI agent &amp;amp; cloud security assessments&lt;br/&gt;// Scope first. Evidence after.&lt;br/&gt;&lt;span style=&quot;color:#ff6a00&quot;&gt;// → paolocostanzo.com&lt;/span&gt;">
-        // ACCESS GRANTED<br/>
-        // AI agent &amp; cloud security assessments<br/>
-        // Scope first. Evidence after.<br/>
-        <span style="color:#ff6a00">// → paolocostanzo.com</span>
-      </p>
-      <div class="card-footer" style="border-top-color:#1a1a1a">
-        <div style="font-family:var(--mono);font-size:0.6rem;color:#555;letter-spacing:0.15em">UNCLASSIFIED // FOR HIRE</div>
-        <div style="font-family:var(--mono);font-size:0.7rem;color:#555">&#128275;</div>
       </div>
     </a>
 

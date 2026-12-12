@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
-    <title>Paolo Costanzo — Independent Cybersecurity Research</title>
+    <title>Paolo Costanzo — AI &amp; Cloud Security: Field Notes &amp; Labs</title>
     <link>https://paolocostanzo.github.io</link>
-    <description>Research reports, reproducible labs and technical field notes on cloud security, agentic AI and MCP, threat intelligence, networks and authorized offensive validation.</description>
+    <description>Field notes and reproducible labs on securing AI agents, MCP servers and AWS/Azure cloud: detection, governance and authorized testing.</description>
     <language>en</language>
     <lastBuildDate>Mon, 30 Nov 2026 21:00:00 +0100</lastBuildDate>
     <atom:link href="https://paolocostanzo.github.io/feed.xml" rel="self" type="application/rss+xml"/>
@@ -69,7 +69,7 @@
       <link>https://paolocostanzo.github.io/outside-the-prompt-ai-agent-vulnerabilities-summer-2026/</link>
       <guid>https://paolocostanzo.github.io/outside-the-prompt-ai-agent-vulnerabilities-summer-2026/</guid>
       <pubDate>Tue, 29 Sep 2026 08:00:00 +0200</pubDate>
-      <description>Ten AI agent vulnerabilities disclosed between late June and late September 2026 (coding assistants, MCP servers, IDE integrations, CI workflows), classified by where the flaw triggers: before the model is involved, in the interface around it, in the plumbing that connects it to tools, or in the authority it was given once it acted. In six of ten, the model's judgment was never the deciding factor. The first post of a four-part series that measures these trust boundaries in a home lab, ending in a preprint in early November.</description>
+      <description>Ten AI agent vulnerabilities disclosed between late June and late September 2026 (coding assistants, MCP servers, IDE integrations, CI workflows), classified by where the flaw triggers: before the model is involved, in the interface around it, in the plumbing that connects it to tools, or in the authority it was given once it acted. In six of ten, the model's judgment was never the deciding factor. The first post of a four-part series that measured these trust boundaries in a home lab, collected in a preprint published on 1 November 2026 (not peer reviewed).</description>
       <category>Agentic AI</category>
       <category>AI Security</category>
       <category>MCP Security</category>

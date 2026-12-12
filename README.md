@@ -1,14 +1,14 @@
 # paolocostanzo.github.io
 
-Personal security research site of **Paolo Costanzo** (independent security
-researcher · Co-Founder & CEO, CoDe RTD · ORCID
+Blog and field notes of **Paolo Costanzo** (AI & Cloud Security Consultant ·
+Co-Founder & CEO, CoDe RTD · ORCID
 [0009-0005-7205-5945](https://orcid.org/0009-0005-7205-5945)) — **NonèCostanzo**.
 Hand-written static HTML, no build step, no runtime dependencies. Published on
 GitHub Pages.
 
 > The commercial/portfolio site is a separate project: <https://paolocostanzo.com>.
-> This repo holds only research reports, reproducible labs, field notes, CTF
-> writeups and the publications list.
+> This repo holds field notes, reproducible labs, CTF writeups and the
+> publications list.
 >
 > The lab harness of the *Outside the Prompt* series lives in its own repository,
 > [`outside-the-prompt-lab`](https://github.com/paolocostanzo/outside-the-prompt-lab)
