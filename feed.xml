@@ -5,7 +5,7 @@
     <link>https://paolocostanzo.github.io</link>
     <description>Field notes and reproducible labs on securing AI agents, MCP servers and AWS/Azure cloud: detection, governance and authorized testing.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 30 Nov 2026 21:00:00 +0100</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 12:00:00 +0100</lastBuildDate>
     <atom:link href="https://paolocostanzo.github.io/feed.xml" rel="self" type="application/rss+xml"/>
 
     <item>
@@ -35,7 +35,7 @@
       <link>https://paolocostanzo.github.io/would-your-logs-catch-it-ai-coding-agents/</link>
       <guid>https://paolocostanzo.github.io/would-your-logs-catch-it-ai-coding-agents/</guid>
       <pubDate>Tue, 27 Oct 2026 08:00:00 +0100</pubDate>
-      <description>We replayed the events of parts 2 and 3 in five AI coding agents and checked which default logs and host telemetry record them, against hours of normal use. We also counted which tools of official MCP servers pass through their own defences.</description>
+      <description>We replayed the events of parts 2 and 3 in five AI coding agents and checked which default logs and host telemetry record them, against hours of normal use. We also counted which tools of official MCP servers pass through their own defenses.</description>
       <category>Agentic AI</category>
       <category>AI Security</category>
       <category>MCP Security</category>
@@ -172,7 +172,7 @@
       <link>https://paolocostanzo.github.io/ctf/hacker-holidays-2026/overheard-at-breakfast/</link>
       <guid>https://paolocostanzo.github.io/ctf/hacker-holidays-2026/overheard-at-breakfast/</guid>
       <pubDate>Sat, 01 Aug 2026 00:00:00 +0000</pubDate>
-      <description>Day 6 OSINT walkthrough: a Discord screenshot leaks an email, the normalised MD5 opens the Gravatar, and /{md5}.json hides the flag in aboutMe. Flags redacted.</description>
+      <description>Day 6 OSINT walkthrough: a Discord screenshot leaks an email, the normalized MD5 opens the Gravatar, and /{md5}.json hides the flag in aboutMe. Flags redacted.</description>
       <category>CTF</category>
       <category>Walkthrough</category>
       <category>TryHackMe</category>
