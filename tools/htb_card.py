@@ -14,7 +14,7 @@ USER_ID = 2960827
 SHOW_GLOBAL_UNDER = 0  # global position hidden (set e.g. 1000 to show it again)
 # National standing is fixed text (not in HTB's public API). Set to None to hide it
 # and fall back to the global-rank layout, e.g. if the position leaves the top 3.
-COUNTRY_LABEL, COUNTRY_STANDING = "ITALY", None
+COUNTRY_LABEL, COUNTRY_STANDING = "ITALY", "TOP 10"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
 STATE = ASSETS / "htb-state.json"
