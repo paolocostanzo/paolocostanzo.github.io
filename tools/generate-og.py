@@ -193,6 +193,15 @@ MANIFEST = {
         "footer": "Reproducible lab",
         "badge": "HARD",
     },
+    "anatomy-3": {
+        "out": "anatomy-03-fake-recruiter-ses-gmail/og.png",
+        "kicker": "ANATOMY OF… #3 · PHISHING · EMAIL SECURITY",
+        "title": "THE FAKE RECRUITER WHO MOVES TO GMAIL",
+        "accent": 2,
+        "subtitle": "SES first, Workspace after you reply · live panel",
+        "footer": "IoCs · Sigma & KQL · disclosure timeline",
+        "badge": "EASY",
+    },
     "anatomy-2": {
         "out": "anatomy-02-banco-bpm-phishing-chain/og.png",
         "kicker": "ANATOMY OF… #2 · PHISHING · EMAIL SECURITY",

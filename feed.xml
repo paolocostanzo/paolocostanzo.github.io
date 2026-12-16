@@ -5,9 +5,20 @@
     <link>https://paolocostanzo.github.io</link>
     <description>Field notes and reproducible labs on securing AI agents, MCP servers and AWS/Azure cloud: detection, governance and authorized testing.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 12 Dec 2026 12:00:00 +0100</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 11:32:00 +0100</lastBuildDate>
     <atom:link href="https://paolocostanzo.github.io/feed.xml" rel="self" type="application/rss+xml"/>
 
+    <item>
+      <title>Anatomy of… #3: the fake LVMH recruiter who moves to Gmail after you reply</title>
+      <link>https://paolocostanzo.github.io/anatomy-03-fake-recruiter-ses-gmail/</link>
+      <guid>https://paolocostanzo.github.io/anatomy-03-fake-recruiter-ses-gmail/</guid>
+      <pubDate>Wed, 16 Dec 2026 11:32:00 +0100</pubDate>
+      <description>No link in the first email, Gmail after you reply: Amazon SES, then Google Workspace on a three-day-old lookalike, a fake Google Meet booking page behind Cloudflare and a live operator panel that polls about once a second. Full chain, IoCs, Sigma and KQL.</description>
+      <category>Threat Intelligence</category>
+      <category>Phishing</category>
+      <category>Email Security</category>
+      <category>OSINT</category>
+    </item>
     <item>
       <title>Anatomy of… #2: a Banco BPM phish that passes DMARC</title>
       <link>https://paolocostanzo.github.io/anatomy-02-banco-bpm-phishing-chain/</link>
