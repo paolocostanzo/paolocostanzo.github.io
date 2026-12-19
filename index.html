@@ -112,6 +112,7 @@
     .contrib-row{flex-direction:column}
     .contrib-item{width:712px;max-width:100%;box-sizing:border-box}
     .contrib-item > a{flex:0 0 200px;display:flex;align-items:center}
+    .contrib-logos{flex:0 0 200px;display:flex;flex-direction:column;align-items:flex-start;gap:0.9rem}
     .contrib-meta{display:flex;flex-direction:column;gap:0.45rem;font-family:var(--mono);font-size:0.68rem;letter-spacing:0.08em;text-transform:uppercase;padding-left:1.75rem;border-left:1px solid var(--border)}
     .contrib-top{display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap}
     .contrib-badge{color:var(--orange);border:1px solid rgba(255,106,0,0.45);background:var(--orange-faint);padding:0.12rem 0.5rem;font-size:0.6rem;letter-spacing:0.16em}
@@ -120,7 +121,7 @@
     .contrib-meta a:hover{color:var(--orange)}
     .contrib-ctx{color:var(--muted);text-transform:none;letter-spacing:0.04em;font-size:0.66rem}
     .footer-tm{max-width:1100px;margin:0.75rem auto 0;font-size:0.62rem;color:var(--muted);line-height:1.6}
-    @media(max-width:600px){.contrib{padding:0 1.25rem 2.5rem}.contrib-item{flex-direction:column;align-items:flex-start;gap:1rem;padding:1rem 1.2rem}.contrib-item img{height:34px}.contrib-meta{padding-left:0;border-left:none}.contrib-item > a{flex:none}}
+    @media(max-width:600px){.contrib{padding:0 1.25rem 2.5rem}.contrib-item{flex-direction:column;align-items:flex-start;gap:1rem;padding:1rem 1.2rem}.contrib-item img{height:34px}.contrib-meta{padding-left:0;border-left:none}.contrib-item > a{flex:none}.contrib-logos{flex:none;flex-direction:row;flex-wrap:wrap;align-items:center}}
     .divider{max-width:1100px;margin:0 auto;padding:0 2rem;border-top:1px solid var(--border)}
     .filter-section{max-width:1100px;margin:0 auto;padding:2rem 2rem 1.5rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
     .filter-left{display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap}
@@ -294,10 +295,10 @@
   <h1 class="fade-up d1">Paolo<br/><span class="accent">Costanzo</span><br/><span class="outline">AI Security</span></h1>
   <p class="hero-sub fade-up d2">
     <strong
-      data-it="Consulente AI &amp; Cloud Security · Co-fondatore e CEO di CoDe RTD"
-      data-en="AI &amp; Cloud Security Consultant · Co&#8209;Founder &amp; CEO, CoDe RTD"
+      data-it="AI &amp; Cloud Security · Co-fondatore e CEO di CoDe RTD"
+      data-en="AI &amp; Cloud Security · Co&#8209;Founder &amp; CEO, CoDe RTD"
     >
-      AI &amp; Cloud Security Consultant · Co&#8209;Founder &amp; CEO, CoDe RTD
+      AI &amp; Cloud Security · Co&#8209;Founder &amp; CEO, CoDe RTD
     </strong><br/>
     <span data-it="Studio come si possono attaccare agenti AI e server MCP e trasformo quello che trovo in controlli e standard applicabili: nella mia ricerca, in OWASP GenAI, negli incarichi per i clienti. Ogni articolo dichiara metodo, limiti e fonti."
           data-en="I study how AI agents and MCP servers get attacked and turn what I find into controls and standards teams can apply: in my own research, in OWASP GenAI, in client work. Every write-up here states its method, limits and sources.">I study how AI agents and MCP servers get attacked and turn what I find into controls and standards teams can apply: in my own research, in OWASP GenAI, in client work. Every write-up here states its method, limits and sources.</span>
@@ -326,7 +327,10 @@
       </div>
     </div>
     <div class="contrib-item">
-      <a href="https://genai.owasp.org/initiatives/ai-red-teaming-initiative/" target="_blank" rel="noopener noreferrer" title="OWASP GenAI Security Project"><img src="brand/OWASP_GenAI_Security_Project_Logo_White.png" alt="OWASP GenAI Security Project" width="156" height="42"/></a>
+      <div class="contrib-logos">
+        <a href="https://owasp.org" target="_blank" rel="noopener noreferrer" title="OWASP Foundation"><img src="brand/OWASP_Logo_White.png" alt="OWASP Foundation" width="140" height="42"/></a>
+        <a href="https://genai.owasp.org/initiatives/ai-red-teaming-initiative/" target="_blank" rel="noopener noreferrer" title="OWASP GenAI Security Project"><img src="brand/OWASP_GenAI_Security_Project_Logo_White.png" alt="OWASP GenAI Security Project" width="156" height="42"/></a>
+      </div>
       <div class="contrib-meta">
         <div class="contrib-top"><span class="contrib-badge" title="OWASP Elite Contributor (OWASP Foundation) · ID CRT-OWASP-225715812:2026">Elite Contributor</span><span class="contrib-badge">OWASP Member</span><span class="contrib-since" data-it="dal 2026" data-en="since 2026">since 2026</span></div>
         <a href="https://genai.owasp.org/initiatives/ai-red-teaming-initiative/" target="_blank" rel="noopener noreferrer" data-it="OWASP GenAI Security Project →" data-en="OWASP GenAI Security Project →">OWASP GenAI Security Project →</a>
