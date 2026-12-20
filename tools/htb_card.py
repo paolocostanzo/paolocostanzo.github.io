@@ -15,6 +15,9 @@ SHOW_GLOBAL_UNDER = 0  # global position hidden (set e.g. 1000 to show it again)
 # National standing is fixed text (not in HTB's public API). Set to None to hide it
 # and fall back to the global-rank layout, e.g. if the position leaves the top 3.
 COUNTRY_LABEL, COUNTRY_STANDING = "ITALY", "TOP 10"
+# Global tier shown as "TOP <n>" while the live global rank is within it; otherwise
+# the card falls back to the national layout on its own.
+GLOBAL_TOP = 100
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
 STATE = ASSETS / "htb-state.json"
@@ -69,8 +72,20 @@ def render(d, t, mono, cond):
     label = f"Hack The Box: {d['rank']}, level {d['level']} {d['title']} {ROMAN.get(d['grade'], d['grade'])}"
     if show_global:
         label += f", global rank #{d['ranking']}"
+    in_top = d["ranking"] and int(d["ranking"]) <= GLOBAL_TOP
     right = ""
-    if COUNTRY_STANDING:
+    if in_top:
+        label += f", global top {GLOBAL_TOP}"
+        if COUNTRY_STANDING:
+            label += f", {COUNTRY_STANDING.lower()} in Italy"
+        italy = (f'{COUNTRY_LABEL} · <tspan fill="{t["text"]}">{COUNTRY_STANDING}</tspan>'
+                 if COUNTRY_STANDING else "")
+        right = f'''<line x1="228" y1="12" x2="228" y2="64" stroke="{t['border']}"/>
+<text x="346" y="19" class="m" font-size="9" fill="{t['muted']}" text-anchor="end" letter-spacing="1">GLOBAL</text>
+<text x="346" y="42" class="c" font-size="24" fill="{t['accent']}" text-anchor="end" letter-spacing="0.4">TOP {GLOBAL_TOP}</text>
+<text x="346" y="55" class="m" font-size="8.5" fill="{t['muted']}" text-anchor="end" letter-spacing="0.6">{italy}</text>
+<text x="346" y="67" class="m" font-size="8" fill="{t['muted']}" text-anchor="end" letter-spacing="0.3">{month}</text>'''
+    elif COUNTRY_STANDING:
         label += f", {COUNTRY_STANDING.lower()} in Italy"
         glob = f"GLOBAL #{d['ranking']} · " if show_global else ""
         right = f'''<line x1="228" y1="14" x2="228" y2="62" stroke="{t['border']}"/>
